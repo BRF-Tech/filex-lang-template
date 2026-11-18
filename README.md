@@ -238,7 +238,7 @@ scripts/validate.mjs               the validator (the same one filex's own tests
 .github/workflows/validate.yml     CI
 ```
 
-The catalogue here is for **filex v0.61.0**. Every filex release attaches its
+The catalogue here is for **filex v0.61.2**. Every filex release attaches its
 own (`filex-catalogue-en.json`), and every running server serves it at
 `/admin/i18n/filex-catalogue-en.json`.
 
