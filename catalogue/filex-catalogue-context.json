@@ -1,5 +1,5 @@
 {
-  "filex": "0.61.2",
+  "filex": "0.62.0",
   "about": "Every key filex has - the interface and the text the server writes. `in`: explorer (plain {name} placeholders, @ | literal) · admin (vue-i18n: write {'@'} for @) · both (no @, | or {'…'} at all) · server (emails, public pages, notifications: {name} only, and exactly the placeholders of the English). `plural`: the key takes plural forms - explorer/server: extra keys <key>_zero|_one|_two|_few|_many for the categories your language has (the plain key is `other`); admin: `|`-separated forms, one per category, in CLDR order. `plural_categories`: which categories a language has. `tr`: the Turkish reference. docs: https://docs.filex.sh/PLUGIN-KIT#writing-a-language-pack",
   "plural_categories": {
     "ar": [
@@ -40005,6 +40005,153 @@
       "vars": {
         "count": "a number of days"
       }
+    },
+    "server.mcp_oauth.allow": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Erişime izin ver",
+      "about": "The page filex shows in the browser when an AI app (an MCP client such as Claude or an editor) asks, with OAuth, to use a person's files: the consent page (title, asks, self_named, can, the list of scope.* lines, return, the two buttons allow/deny, revoke) and the page that says why the request cannot go on (error_title and one error.*). \"API keys\" is the name of the explorer's panel where the person's keys and these connections are listed; keep the word the interface uses there."
+    },
+    "server.mcp_oauth.asks": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "{client}, {address} adresindeki dosyalarınızı {account} hesabıyla kullanmak istiyor.",
+      "about": "The page filex shows in the browser when an AI app (an MCP client such as Claude or an editor) asks, with OAuth, to use a person's files: the consent page (title, asks, self_named, can, the list of scope.* lines, return, the two buttons allow/deny, revoke) and the page that says why the request cannot go on (error_title and one error.*). \"API keys\" is the name of the explorer's panel where the person's keys and these connections are listed; keep the word the interface uses there.",
+      "vars": {
+        "account": "the signed-in person's email address",
+        "address": "the filex address the app connects to, a host name, e.g. files.example.com",
+        "client": "the name the app gave itself when it registered, e.g. Claude (or server.mcp_oauth.unnamed)"
+      }
+    },
+    "server.mcp_oauth.can": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "İzin verirseniz uygulama, filex'in yapay zekâ araçlarını (MCP) hesabınızın yapabildikleriyle ve yalnızca şunlar için kullanabilir:",
+      "about": "The page filex shows in the browser when an AI app (an MCP client such as Claude or an editor) asks, with OAuth, to use a person's files: the consent page (title, asks, self_named, can, the list of scope.* lines, return, the two buttons allow/deny, revoke) and the page that says why the request cannot go on (error_title and one error.*). \"API keys\" is the name of the explorer's panel where the person's keys and these connections are listed; keep the word the interface uses there."
+    },
+    "server.mcp_oauth.deny": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Reddet",
+      "about": "The page filex shows in the browser when an AI app (an MCP client such as Claude or an editor) asks, with OAuth, to use a person's files: the consent page (title, asks, self_named, can, the list of scope.* lines, return, the two buttons allow/deny, revoke) and the page that says why the request cannot go on (error_title and one error.*). \"API keys\" is the name of the explorer's panel where the person's keys and these connections are listed; keep the word the interface uses there."
+    },
+    "server.mcp_oauth.error.busy": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Ağınızdan çok fazla bağlantı isteği geldi. Bir dakika bekleyip yeniden deneyin.",
+      "about": "The page filex shows in the browser when an AI app (an MCP client such as Claude or an editor) asks, with OAuth, to use a person's files: the consent page (title, asks, self_named, can, the list of scope.* lines, return, the two buttons allow/deny, revoke) and the page that says why the request cannot go on (error_title and one error.*). \"API keys\" is the name of the explorer's panel where the person's keys and these connections are listed; keep the word the interface uses there."
+    },
+    "server.mcp_oauth.error.denied": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Hesabınız filex'e uygulama bağlayamaz. Yöneticinizden API ve yapay zekâ erişimi isteyin.",
+      "about": "The page filex shows in the browser when an AI app (an MCP client such as Claude or an editor) asks, with OAuth, to use a person's files: the consent page (title, asks, self_named, can, the list of scope.* lines, return, the two buttons allow/deny, revoke) and the page that says why the request cannot go on (error_title and one error.*). \"API keys\" is the name of the explorer's panel where the person's keys and these connections are listed; keep the word the interface uses there."
+    },
+    "server.mcp_oauth.error.expired": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bu isteğin süresi doldu, istek zaten yanıtlandı ya da başka bir tarayıcıda açıldı. Bağlantıyı uygulamadan yeniden başlatın.",
+      "about": "The page filex shows in the browser when an AI app (an MCP client such as Claude or an editor) asks, with OAuth, to use a person's files: the consent page (title, asks, self_named, can, the list of scope.* lines, return, the two buttons allow/deny, revoke) and the page that says why the request cannot go on (error_title and one error.*). \"API keys\" is the name of the explorer's panel where the person's keys and these connections are listed; keep the word the interface uses there."
+    },
+    "server.mcp_oauth.error.invalid": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Uygulama, filex'in kabul edemediği bir istek gönderdi. Bağlantıyı uygulamadan yeniden başlatın; yine olursa aşağıdaki iletiyi uygulamanın geliştiricilerine iletin.",
+      "about": "The page filex shows in the browser when an AI app (an MCP client such as Claude or an editor) asks, with OAuth, to use a person's files: the consent page (title, asks, self_named, can, the list of scope.* lines, return, the two buttons allow/deny, revoke) and the page that says why the request cannot go on (error_title and one error.*). \"API keys\" is the name of the explorer's panel where the person's keys and these connections are listed; keep the word the interface uses there."
+    },
+    "server.mcp_oauth.error.scope": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Hesabınız bu uygulamanın istediği erişimi veremez.",
+      "about": "The page filex shows in the browser when an AI app (an MCP client such as Claude or an editor) asks, with OAuth, to use a person's files: the consent page (title, asks, self_named, can, the list of scope.* lines, return, the two buttons allow/deny, revoke) and the page that says why the request cannot go on (error_title and one error.*). \"API keys\" is the name of the explorer's panel where the person's keys and these connections are listed; keep the word the interface uses there."
+    },
+    "server.mcp_oauth.error.tenant": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "{address} hesabınızın bağlı olduğu kuruma ait değil. Uygulamayı bunun yerine {mcp_url} adresine bağlayın.",
+      "about": "The page filex shows in the browser when an AI app (an MCP client such as Claude or an editor) asks, with OAuth, to use a person's files: the consent page (title, asks, self_named, can, the list of scope.* lines, return, the two buttons allow/deny, revoke) and the page that says why the request cannot go on (error_title and one error.*). \"API keys\" is the name of the explorer's panel where the person's keys and these connections are listed; keep the word the interface uses there.",
+      "vars": {
+        "address": "the filex address the app tried to connect to, a host name",
+        "mcp_url": "the full MCP address of the person's own organization, e.g. https://acme.files.example.com/api/ai/mcp"
+      }
+    },
+    "server.mcp_oauth.error.unavailable": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bu adreste uygulamalar OAuth ile bağlanamaz.",
+      "about": "The page filex shows in the browser when an AI app (an MCP client such as Claude or an editor) asks, with OAuth, to use a person's files: the consent page (title, asks, self_named, can, the list of scope.* lines, return, the two buttons allow/deny, revoke) and the page that says why the request cannot go on (error_title and one error.*). \"API keys\" is the name of the explorer's panel where the person's keys and these connections are listed; keep the word the interface uses there."
+    },
+    "server.mcp_oauth.error_title": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bu bağlantı sürdürülemiyor",
+      "about": "The page filex shows in the browser when an AI app (an MCP client such as Claude or an editor) asks, with OAuth, to use a person's files: the consent page (title, asks, self_named, can, the list of scope.* lines, return, the two buttons allow/deny, revoke) and the page that says why the request cannot go on (error_title and one error.*). \"API keys\" is the name of the explorer's panel where the person's keys and these connections are listed; keep the word the interface uses there."
+    },
+    "server.mcp_oauth.return": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Hangisini seçerseniz seçin tarayıcınız {host} adresine döner. Bu bağlantıyı orada siz başlattıysanız devam edin.",
+      "about": "The page filex shows in the browser when an AI app (an MCP client such as Claude or an editor) asks, with OAuth, to use a person's files: the consent page (title, asks, self_named, can, the list of scope.* lines, return, the two buttons allow/deny, revoke) and the page that says why the request cannot go on (error_title and one error.*). \"API keys\" is the name of the explorer's panel where the person's keys and these connections are listed; keep the word the interface uses there.",
+      "vars": {
+        "host": "the host name of the app's own address the browser goes back to, e.g. claude.ai or 127.0.0.1:33418"
+      }
+    },
+    "server.mcp_oauth.revoke": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bu bağlantıyı istediğiniz zaman API anahtarları bölümünden sonlandırabilirsiniz.",
+      "about": "The page filex shows in the browser when an AI app (an MCP client such as Claude or an editor) asks, with OAuth, to use a person's files: the consent page (title, asks, self_named, can, the list of scope.* lines, return, the two buttons allow/deny, revoke) and the page that says why the request cannot go on (error_title and one error.*). \"API keys\" is the name of the explorer's panel where the person's keys and these connections are listed; keep the word the interface uses there."
+    },
+    "server.mcp_oauth.scope.delete": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "dosya ve klasör silmek",
+      "about": "The page filex shows in the browser when an AI app (an MCP client such as Claude or an editor) asks, with OAuth, to use a person's files: the consent page (title, asks, self_named, can, the list of scope.* lines, return, the two buttons allow/deny, revoke) and the page that says why the request cannot go on (error_title and one error.*). \"API keys\" is the name of the explorer's panel where the person's keys and these connections are listed; keep the word the interface uses there."
+    },
+    "server.mcp_oauth.scope.mcp": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "MCP ile bağlanmak",
+      "about": "The page filex shows in the browser when an AI app (an MCP client such as Claude or an editor) asks, with OAuth, to use a person's files: the consent page (title, asks, self_named, can, the list of scope.* lines, return, the two buttons allow/deny, revoke) and the page that says why the request cannot go on (error_title and one error.*). \"API keys\" is the name of the explorer's panel where the person's keys and these connections are listed; keep the word the interface uses there."
+    },
+    "server.mcp_oauth.scope.read": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "dosya ve klasörlerinizi görmek ve okumak",
+      "about": "The page filex shows in the browser when an AI app (an MCP client such as Claude or an editor) asks, with OAuth, to use a person's files: the consent page (title, asks, self_named, can, the list of scope.* lines, return, the two buttons allow/deny, revoke) and the page that says why the request cannot go on (error_title and one error.*). \"API keys\" is the name of the explorer's panel where the person's keys and these connections are listed; keep the word the interface uses there."
+    },
+    "server.mcp_oauth.scope.root": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "yalnızca {folder} içinde",
+      "about": "The page filex shows in the browser when an AI app (an MCP client such as Claude or an editor) asks, with OAuth, to use a person's files: the consent page (title, asks, self_named, can, the list of scope.* lines, return, the two buttons allow/deny, revoke) and the page that says why the request cannot go on (error_title and one error.*). \"API keys\" is the name of the explorer's panel where the person's keys and these connections are listed; keep the word the interface uses there.",
+      "vars": {
+        "folder": "a storage and folder the access is limited to, as storage://folder"
+      }
+    },
+    "server.mcp_oauth.scope.write": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "dosya ve klasör oluşturmak ve değiştirmek",
+      "about": "The page filex shows in the browser when an AI app (an MCP client such as Claude or an editor) asks, with OAuth, to use a person's files: the consent page (title, asks, self_named, can, the list of scope.* lines, return, the two buttons allow/deny, revoke) and the page that says why the request cannot go on (error_title and one error.*). \"API keys\" is the name of the explorer's panel where the person's keys and these connections are listed; keep the word the interface uses there."
+    },
+    "server.mcp_oauth.self_named": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bu adı uygulama kendisi verdi; filex doğrulamadı.",
+      "about": "The page filex shows in the browser when an AI app (an MCP client such as Claude or an editor) asks, with OAuth, to use a person's files: the consent page (title, asks, self_named, can, the list of scope.* lines, return, the two buttons allow/deny, revoke) and the page that says why the request cannot go on (error_title and one error.*). \"API keys\" is the name of the explorer's panel where the person's keys and these connections are listed; keep the word the interface uses there."
+    },
+    "server.mcp_oauth.title": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bir uygulamayı filex'e bağlayın",
+      "about": "The page filex shows in the browser when an AI app (an MCP client such as Claude or an editor) asks, with OAuth, to use a person's files: the consent page (title, asks, self_named, can, the list of scope.* lines, return, the two buttons allow/deny, revoke) and the page that says why the request cannot go on (error_title and one error.*). \"API keys\" is the name of the explorer's panel where the person's keys and these connections are listed; keep the word the interface uses there."
+    },
+    "server.mcp_oauth.unnamed": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Adını bildirmeyen bir uygulama",
+      "about": "The page filex shows in the browser when an AI app (an MCP client such as Claude or an editor) asks, with OAuth, to use a person's files: the consent page (title, asks, self_named, can, the list of scope.* lines, return, the two buttons allow/deny, revoke) and the page that says why the request cannot go on (error_title and one error.*). \"API keys\" is the name of the explorer's panel where the person's keys and these connections are listed; keep the word the interface uses there."
     },
     "server.newdoc.withheld.admin": {
       "in": "server",
