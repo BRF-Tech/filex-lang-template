@@ -1,5 +1,5 @@
 {
-  "filex": "0.63.0",
+  "filex": "0.64.0",
   "about": "Every key filex has - the interface and the text the server writes. `in`: explorer (plain {name} placeholders, @ | literal) · admin (vue-i18n: write {'@'} for @) · both (no @, | or {'…'} at all) · server (emails, public pages, notifications: {name} only, and exactly the placeholders of the English). `plural`: the key takes plural forms - explorer/server: extra keys <key>_zero|_one|_two|_few|_many for the categories your language has (the plain key is `other`); admin: `|`-separated forms, one per category, in CLDR order. `plural_categories`: which categories a language has. `tr`: the Turkish reference. docs: https://docs.filex.sh/PLUGIN-KIT#writing-a-language-pack",
   "plural_categories": {
     "ar": [
@@ -1009,6 +1009,30 @@
         "packages/core/src/modals/PermissionsModal.vue"
       ]
     },
+    "access.ui.short_code_help": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Boş bırakırsanız uygulama kodu kendi kuralıyla üretir.",
+      "where": [
+        "packages/core/src/components/ShortLinkCode.vue"
+      ]
+    },
+    "access.ui.short_code_label": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Kendi kodunuz (isteğe bağlı)",
+      "where": [
+        "packages/core/src/components/ShortLinkCode.vue"
+      ]
+    },
+    "access.ui.short_code_placeholder": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "ör. teklif",
+      "where": [
+        "packages/core/src/components/ShortLinkCode.vue"
+      ]
+    },
     "access.ui.short_link_busy": {
       "in": "explorer",
       "syntax": "plain",
@@ -1318,6 +1342,14 @@
       "syntax": "vue-i18n",
       "tr": "alan adı, kendi oturum açma yolu"
     },
+    "adminSearch.alias.newAccounts": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "kayıt, kaydolma, üye olma, varsayılan rol, varsayılan grup, ilk oturum açma",
+      "where": [
+        "web/src/lib/adminSearch.ts"
+      ]
+    },
     "adminSearch.alias.notifications": {
       "in": "admin",
       "syntax": "vue-i18n",
@@ -1332,6 +1364,14 @@
       "in": "admin",
       "syntax": "vue-i18n",
       "tr": "saklama, sürümler, antivirüs, ClamAV"
+    },
+    "adminSearch.alias.publicAddress": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "web adresi, genel URL, temel URL, alan adı, bağlantılar, FILEX_PUBLIC_URL",
+      "where": [
+        "web/src/lib/adminSearch.ts"
+      ]
     },
     "adminSearch.alias.queue": {
       "in": "admin",
@@ -9379,6 +9419,16 @@
       "syntax": "vue-i18n",
       "tr": "Parolayla oturum açma; SSO kurulumundaki yönetici kurtarma oturumu da dahil. Betikler bir API anahtarı kullanmalı."
     },
+    "botProtection.forms.register": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Kayıt"
+    },
+    "botProtection.forms.registerHint": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Oturum açma sayfasında hesap oluşturan form (yalnız kayıt açıkken, Ayarlar → Yeni hesaplar)."
+    },
     "botProtection.forms.share_password": {
       "in": "admin",
       "syntax": "vue-i18n",
@@ -10781,6 +10831,8 @@
         "web/src/components/plugins/StoragePluginsTab.vue",
         "web/src/components/settings/FolderViewCard.vue",
         "web/src/components/settings/InstanceSettingsCard.vue",
+        "web/src/components/settings/NewAccountsCard.vue",
+        "web/src/components/settings/PublicAddressCard.vue",
         "web/src/components/tools/ThumbLimitsCard.vue",
         "web/src/views/AiAssistant.vue",
         "web/src/views/ApiMcp.vue",
@@ -19493,6 +19545,8 @@
         "web/src/components/plugins/StorageStoreReview.vue",
         "web/src/components/settings/FolderViewCard.vue",
         "web/src/components/settings/InstanceSettingsCard.vue",
+        "web/src/components/settings/NewAccountsCard.vue",
+        "web/src/components/settings/PublicAddressCard.vue",
         "web/src/composables/useStorageDelete.ts",
         "web/src/composables/useSyncNow.ts",
         "web/src/views/AdminFiles.vue",
@@ -19568,6 +19622,7 @@
         "web/src/components/plugins/PluginRequestsPanel.vue",
         "web/src/components/plugins/StoragePluginsTab.vue",
         "web/src/components/settings/InstanceSettingsCard.vue",
+        "web/src/components/settings/PublicAddressCard.vue",
         "web/src/stores/audit.ts",
         "web/src/stores/external.ts",
         "web/src/stores/notifications.ts",
@@ -19733,14 +19788,6 @@
       "in": "admin",
       "syntax": "vue-i18n",
       "tr": "Hesabım"
-    },
-    "explore.noAccess": {
-      "in": "admin",
-      "syntax": "vue-i18n",
-      "tr": "Sizinle henüz hiçbir şey paylaşılmadı. Erişim için sunucuyu yönetene başvurun.",
-      "where": [
-        "web/src/views/Explore.vue"
-      ]
     },
     "explore.noStorage": {
       "in": "admin",
@@ -20925,6 +20972,23 @@
         "web/src/views/AdminGrants.vue"
       ]
     },
+    "grants.inTrash": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Çöp kutusunda",
+      "where": [
+        "web/src/components/GrantPlace.vue",
+        "web/src/views/AdminGrants.vue"
+      ]
+    },
+    "grants.inTrashHint": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Öğe çöp kutusunda. Geri yüklenirse erişimi de geri gelir; o zamana kadar yalnız geri alınabilir.",
+      "where": [
+        "web/src/components/GrantPlace.vue"
+      ]
+    },
     "grants.level": {
       "in": "admin",
       "syntax": "vue-i18n",
@@ -20933,6 +20997,14 @@
         "web/src/components/AccessPicker.vue",
         "web/src/components/StorageAccess.vue",
         "web/src/views/AdminGrants.vue"
+      ]
+    },
+    "grants.openInTrash": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Çöp kutusunda aç",
+      "where": [
+        "web/src/components/GrantPlace.vue"
       ]
     },
     "grants.path": {
@@ -20956,6 +21028,14 @@
       "in": "admin",
       "syntax": "vue-i18n",
       "tr": "{email} kullanıcısının {path} erişimi geri alınsın mı?",
+      "where": [
+        "web/src/views/AdminGrants.vue"
+      ]
+    },
+    "grants.revokeTrashConfirm": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "{email} kullanıcısının çöp kutusundaki {path} erişimi geri alınsın mı? Öğe geri yüklense de bu erişim geri gelmez.",
       "where": [
         "web/src/views/AdminGrants.vue"
       ]
@@ -21016,6 +21096,8 @@
       "syntax": "vue-i18n",
       "tr": "Tüm depo",
       "where": [
+        "web/src/components/GrantPlace.vue",
+        "web/src/components/settings/NewAccountsCard.vue",
         "web/src/views/AdminGrants.vue"
       ]
     },
@@ -21716,6 +21798,24 @@
       "tr": "Depo, filex’in okuyup yazdığı yerdir - depoları yönetici ekler.",
       "where": [
         "packages/core/src/components/HomeView.vue"
+      ]
+    },
+    "home.storages.no_access": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Hesabınızın henüz bir deposu yok",
+      "where": [
+        "packages/core/src/components/HomeView.vue",
+        "web/src/views/Explore.vue"
+      ]
+    },
+    "home.storages.no_access_hint": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Hesabınıza bir depoyu ya da bir depodaki klasörü yönetici verir. Verdiği anda burada görünür.",
+      "where": [
+        "packages/core/src/components/HomeView.vue",
+        "web/src/views/Explore.vue"
       ]
     },
     "home.storagesEmpty": {
@@ -22477,7 +22577,15 @@
     "instance.publicUrlDocs": {
       "in": "admin",
       "syntax": "vue-i18n",
-      "tr": "Nasıl ayarlanır",
+      "tr": "Bu ayar hakkında",
+      "where": [
+        "web/src/components/AdminLayout.vue"
+      ]
+    },
+    "instance.publicUrlSetIt": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Şimdi ayarla",
       "where": [
         "web/src/components/AdminLayout.vue"
       ]
@@ -22485,7 +22593,7 @@
     "instance.publicUrlUnset": {
       "in": "admin",
       "syntax": "vue-i18n",
-      "tr": "FILEX_PUBLIC_URL ayarlı değil. Paylaşım bağlantıları, dosya isteme bağlantıları ve e-postadaki her bağlantı, bu örneğin açıldığı adresi girene kadar http://localhost:5212 üzerine kurulur.",
+      "tr": "Genel adres ayarlı değil. E-postayla gönderilen her bağlantı ve her kısa bağlantı, bu örneğin açıldığı adres ayarlanana kadar http://localhost:5212 üzerine kurulur.",
       "where": [
         "web/src/components/AdminLayout.vue"
       ]
@@ -23264,6 +23372,172 @@
         "web/src/views/Login.vue"
       ]
     },
+    "login.register.again": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Yeniden kaydol",
+      "where": [
+        "web/src/views/Login.vue"
+      ]
+    },
+    "login.register.closed": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Bu sunucuda kayıt kapalı. Hesap için sunucuyu yöneten kişiye başvurun.",
+      "where": [
+        "web/src/views/Login.vue"
+      ]
+    },
+    "login.register.done.active.body": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Seçtiğiniz e-posta adresi ve parolayla oturum açın."
+    },
+    "login.register.done.active.title": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Hesabınız hazır"
+    },
+    "login.register.done.pending_approval.body": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Bu sunucuda yeni hesapları bir yönetici onaylar. Onayladığında oturum açabilirsiniz."
+    },
+    "login.register.done.pending_approval.title": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Hesabınız oluşturuldu"
+    },
+    "login.register.done.verify_email.body": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Doğrulama bağlantısı {email} adresine gönderildi. Hesabınızı oluşturmayı tamamlamak için bağlantıyı açın."
+    },
+    "login.register.done.verify_email.title": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Gelen kutunuza bakın"
+    },
+    "login.register.email": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "E-posta adresi",
+      "where": [
+        "web/src/views/Login.vue"
+      ]
+    },
+    "login.register.errGeneric": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Hesap oluşturulamadı. Yeniden deneyin.",
+      "where": [
+        "web/src/composables/useRegistration.ts"
+      ]
+    },
+    "login.register.haveAccount": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Zaten hesabınız var mı?",
+      "where": [
+        "web/src/views/Login.vue"
+      ]
+    },
+    "login.register.link": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Hesap oluştur",
+      "where": [
+        "web/src/views/Login.vue"
+      ]
+    },
+    "login.register.name": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Adınız",
+      "where": [
+        "web/src/views/Login.vue"
+      ]
+    },
+    "login.register.nameHint": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "İsteğe bağlı. Başkalarının gördüğü ad.",
+      "where": [
+        "web/src/views/Login.vue"
+      ]
+    },
+    "login.register.offer": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Henüz hesabınız yok mu?",
+      "where": [
+        "web/src/views/Login.vue"
+      ]
+    },
+    "login.register.signIn": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Oturum aç",
+      "where": [
+        "web/src/views/Login.vue"
+      ]
+    },
+    "login.register.submit": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Hesabı oluştur",
+      "where": [
+        "web/src/views/Login.vue"
+      ]
+    },
+    "login.register.subtitle": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Oturum açarken kullanacağınız e-posta adresini ve parolayı seçin.",
+      "where": [
+        "web/src/views/Login.vue"
+      ]
+    },
+    "login.register.title": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Hesap oluştur",
+      "where": [
+        "web/src/views/Login.vue"
+      ]
+    },
+    "login.register.verified.invalidBody": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Doğrulama bağlantısı hatalı, daha önce kullanılmış ya da süresi geçmiş. Yeni bir bağlantı için yeniden kaydolun.",
+      "where": [
+        "web/src/composables/useRegistration.ts"
+      ]
+    },
+    "login.register.verified.invalidTitle": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Bu bağlantı çalışmıyor",
+      "where": [
+        "web/src/composables/useRegistration.ts"
+      ]
+    },
+    "login.register.verified.title": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "E-posta adresiniz doğrulandı",
+      "where": [
+        "web/src/composables/useRegistration.ts"
+      ]
+    },
+    "login.register.verifying": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "E-posta adresiniz doğrulanıyor…",
+      "where": [
+        "web/src/views/Login.vue"
+      ]
+    },
     "login.remember": {
       "in": "admin",
       "syntax": "vue-i18n",
@@ -23315,6 +23589,11 @@
       "in": "admin",
       "syntax": "vue-i18n",
       "tr": "Bu sunucuda şu anda çok fazla oturum açma sürüyor. Birkaç dakika sonra tekrar deneyin."
+    },
+    "login.ssoRefused.email_unconfirmed": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "E-posta adresiniz henüz doğrulanmadı. Kaydolduğunuzda gönderilen doğrulama e-postasındaki bağlantıyı açın, sonra yeniden oturum açın."
     },
     "login.ssoRefused.email_unverified": {
       "in": "admin",
@@ -25908,6 +26187,361 @@
         "web/src/router/index.ts"
       ]
     },
+    "newAccounts.lead": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "filex'in kendiliğinden açtığı bir hesabın neyle başladığı: oturum açma sayfasından kaydolan ve SSO, LDAP, bir Windows ya da Linux hesabı veya ters vekil başlığı üzerinden ilk kez oturum açan hesaplar. Bir yöneticinin oluşturduğu ya da davet ettiği hesapları değiştirmez.",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.saved": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Yeni hesaplar ayarı kaydedildi",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.signup.approval": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Her kaydı bir yönetici onaylar",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.signup.approvalHint": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Yeni hesap, bir yönetici açana kadar Kullanıcılar sayfasında \"Onay bekliyor\" işaretiyle bekler.",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.signup.approvalRisk": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Oturum açma sayfasına ulaşan herkes, yeni bir hesabın başladığı her şeyle birlikte hemen bir hesap alır.",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.signup.enabled": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Herkes hesap oluşturabilir",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.signup.enabledHint": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Oturum açma sayfası \"Hesap oluştur\" bağlantısını gösterir. Kapalıyken bağlantı görünmez ve sunucu her kaydı reddeder.",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.signup.mailFix": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "E-postayı ayarla",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.signup.mailOff": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "E-posta ayarlanmamış ya da testi geçmemiş; doğrulama e-postası gönderilemez. E-posta çalışana kadar kayıtlar doğrulamasız açılır.",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.signup.multiTenant": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Birden çok kiracılı bir kurulumda kayıt sunulmaz; bu anahtarların burada etkisi yok. Yeni hesabın neyle başladığı yine her kimlik sağlayıcısı için geçerlidir.",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.signup.passwordOff": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Bu sunucuda parolayla oturum açma kapalı; burada oluşturulan hesap oturum açamaz. Parolayla oturum açma açılana kadar oturum açma sayfası kayıt sunmaz.",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.signup.title": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Oturum açma sayfasından kayıt",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue",
+        "web/src/lib/adminSearch.ts"
+      ]
+    },
+    "newAccounts.signup.verify": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "E-posta adresini doğrula",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.signup.verifyHint": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Adrese bir bağlantı gönderilir; hesap, bağlantı açılınca açılır. Kapalıyken kimsenin doğrulamadığı bir adresle de kaydolunabilir.",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.start.access": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Erişim",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.start.accessHint": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Bir depo ya da bir depodaki klasör ve yeni hesabın orada aldığı düzey. Yalnız öğe bazlı erişim denetimi açık olan depolar listelenir: diğer her depo zaten her hesaba açık.",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.start.addAccess": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Erişim ekle",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.start.folder": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Klasör",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.start.groups": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Katılacağı gruplar",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.start.groupsHint": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Üyelerini yönetici yapan gruplar ve bir dizin senkronunun yönettiği gruplar listelenmez.",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.start.lead": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Bunlardan herhangi biri, hepsi ya da hiçbiri. Hem kaydolan hesaplara hem de bir kimlik sağlayıcısının ilk oturum açışta açtığı hesaplara aynı şekilde uygulanır.",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.start.level": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Düzey",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.start.noGroups": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Henüz sunulacak bir grup yok.",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.start.noRbac": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Hiçbir depoda öğe bazlı erişim denetimi açık değil; her hesap her depoyu zaten rolünün yetkisiyle açar.",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.start.ownFolder": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Kendine ait bir klasör",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.start.ownFolderHint": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Her yeni hesap, aşağıda seçilen klasörün içinde kendine ait bir klasör alır ve orada Sahip olur (Görüntüleyen hesapta Görüntüleyen). Klasörün adı kullanıcı adından ya da e-posta adresinden değil, hiç değişmeyen bir kimlikten gelir; kişi onu \"Klasörüm\" olarak görür. Hesap silinince klasör yerinde kalır.",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.start.ownFolderParent": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Açılacağı yer",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.start.ownFolderPreview": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Her yeni hesap {path}/‹kimlik› klasörünü alır.",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.start.ownFolderRoot": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Deponun kökü",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.start.remove": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Bu erişimi kaldır",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.start.role": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Rol",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.start.roleHint": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "\"SSO grupları için başlangıç rolü\" kişinin SSO gruplarından birini adlandıran bir rol bunun önüne geçer; bir sağlayıcının yönetici yaptığı hesap da yönetici kalır.",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.start.storage": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Depo",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.start.title": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Yeni hesap neyle başlar",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue"
+      ]
+    },
+    "newAccounts.summary.access": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Şu erişimi alır: {places}.",
+      "where": [
+        "web/src/components/settings/NewAccountsSummary.vue"
+      ]
+    },
+    "newAccounts.summary.change": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Değiştir",
+      "where": [
+        "web/src/components/settings/NewAccountsSummary.vue"
+      ]
+    },
+    "newAccounts.summary.fix": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Yeni hesabın neyle başlayacağını seçin",
+      "where": [
+        "web/src/components/settings/NewAccountsSummary.vue"
+      ]
+    },
+    "newAccounts.summary.folder": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "{place} içinde kendine ait bir klasör alır.",
+      "where": [
+        "web/src/components/settings/NewAccountsSummary.vue"
+      ]
+    },
+    "newAccounts.summary.groups": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Şu gruplara katılır: {groups}.",
+      "where": [
+        "web/src/components/settings/NewAccountsSummary.vue"
+      ]
+    },
+    "newAccounts.summary.nothingElse": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Hiçbir gruba katılmaz ve kendine ait bir erişim almaz.",
+      "where": [
+        "web/src/components/settings/NewAccountsSummary.vue"
+      ]
+    },
+    "newAccounts.summary.role": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Yeni bir hesap {role} olarak başlar.",
+      "where": [
+        "web/src/components/settings/NewAccountsSummary.vue"
+      ]
+    },
+    "newAccounts.summary.warnBody": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "{count} depoda öğe bazlı erişim denetimi açık ve yeni bir hesap hiçbir grup ve erişim olmadan başlıyor; bir yönetici erişim verene kadar bu depoyu göremez. | {count} depoda öğe bazlı erişim denetimi açık ve yeni bir hesap hiçbir grup ve erişim olmadan başlıyor; bir yönetici erişim verene kadar bu depoların hiçbirini göremez.",
+      "where": [
+        "web/src/components/settings/NewAccountsSummary.vue"
+      ],
+      "plural": true
+    },
+    "newAccounts.summary.warnTitle": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Yeni hesaba hiçbir erişim verilmiyor",
+      "where": [
+        "web/src/components/settings/NewAccountsSummary.vue"
+      ]
+    },
+    "newAccounts.title": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Yeni hesaplar",
+      "where": [
+        "web/src/components/settings/NewAccountsCard.vue",
+        "web/src/lib/adminSearch.ts"
+      ]
+    },
     "newdoc.cancel": {
       "in": "explorer",
       "syntax": "plain",
@@ -26147,6 +26781,16 @@
       "tr": "Ana sayfa",
       "where": [
         "packages/core/src/lib/listing.ts"
+      ]
+    },
+    "node.home_folder": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Klasörüm",
+      "where": [
+        "packages/core/src/FileExplorer.vue",
+        "packages/core/src/composables/useLocale.ts",
+        "packages/core/src/lib/homeFolder.ts"
       ]
     },
     "node.recent": {
@@ -35206,6 +35850,12 @@
       "tr": "Giriş güvenliği",
       "about": "Audit log: the kind of thing an action changed, a short noun with a capital letter (User, Storage, Share), used as {resource} in server.audit.phrase (“User: deleted”) and as the thing's kind where server.audit.target.* has no word of its own. A word ending in “(AI)” is the same thing changed by an AI agent."
     },
+    "server.audit.resource.new_accounts": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Yeni hesaplar",
+      "about": "Audit log: the kind of thing an action changed, a short noun with a capital letter (User, Storage, Share), used as {resource} in server.audit.phrase (“User: deleted”) and as the thing's kind where server.audit.target.* has no word of its own. A word ending in “(AI)” is the same thing changed by an AI agent."
+    },
     "server.audit.resource.notifications": {
       "in": "server",
       "syntax": "server",
@@ -35264,6 +35914,12 @@
       "in": "server",
       "syntax": "server",
       "tr": "Kiracı",
+      "about": "Audit log: the kind of thing an action changed, a short noun with a capital letter (User, Storage, Share), used as {resource} in server.audit.phrase (“User: deleted”) and as the thing's kind where server.audit.target.* has no word of its own. A word ending in “(AI)” is the same thing changed by an AI agent."
+    },
+    "server.audit.resource.public_address": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Genel adres",
       "about": "Audit log: the kind of thing an action changed, a short noun with a capital letter (User, Storage, Share), used as {resource} in server.audit.phrase (“User: deleted”) and as the thing's kind where server.audit.target.* has no word of its own. A word ending in “(AI)” is the same thing changed by an AI agent."
     },
     "server.audit.resource.queue": {
@@ -36024,6 +36680,18 @@
       "tr": "erişim verildi",
       "about": "Audit log: what was done to the thing, a short lower-case past participle or noun phrase (deleted, password reset), used as {verb} in server.audit.phrase (“User: deleted”)."
     },
+    "server.audit.verb.home_folder": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "yeni hesaba kendi klasörü açıldı",
+      "about": "Audit log: what was done to the thing, a short lower-case past participle or noun phrase (deleted, password reset), used as {verb} in server.audit.phrase (“User: deleted”)."
+    },
+    "server.audit.verb.home_folder_failed": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "yeni hesabın kendi klasörü açılamadı",
+      "about": "Audit log: what was done to the thing, a short lower-case past participle or noun phrase (deleted, password reset), used as {verb} in server.audit.phrase (“User: deleted”)."
+    },
     "server.audit.verb.insecure_auth_set": {
       "in": "server",
       "syntax": "server",
@@ -36262,6 +36930,18 @@
       "in": "server",
       "syntax": "server",
       "tr": "imza sertifikası içe aktarıldı",
+      "about": "Audit log: what was done to the thing, a short lower-case past participle or noun phrase (deleted, password reset), used as {verb} in server.audit.phrase (“User: deleted”)."
+    },
+    "server.audit.verb.signup": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "kayıtla hesap açıldı",
+      "about": "Audit log: what was done to the thing, a short lower-case past participle or noun phrase (deleted, password reset), used as {verb} in server.audit.phrase (“User: deleted”)."
+    },
+    "server.audit.verb.signup_confirmed": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "kaydın adresi doğrulandı",
       "about": "Audit log: what was done to the thing, a short lower-case past participle or noun phrase (deleted, password reset), used as {verb} in server.audit.phrase (“User: deleted”)."
     },
     "server.audit.verb.star": {
@@ -39229,6 +39909,12 @@
       "tr": "Bu uygulama bir sihirbazla kurulmuyor.",
       "about": "A refusal or a failed job, said to the person who asked: the file manager, the admin panel, the desktop app, the command line and an AI agent all show this sentence as it is (the API answers it in `message` beside a stable code in `error`). One or two sentences: what happened and, where it applies, what to do. The key's last part is the code: read_only - the storage takes no writes; quota_exceeded - the owner's quota is full; name_taken - something already has the name; name_not_allowed - a name no door of filex lets a file be given (empty, holding / or \\ or NUL, . or .. or only dots and spaces); name_too_long - a name longer than the storage holds; locked - an app holds the file; reserved_name - the name is one filex keeps for itself; not_cancellable / finished - a queued job cannot be stopped / is over; timeout, out_of_memory, crashed, app_removed, action_removed, engine_missing, office_unconfigured - why an app's job failed (the _admin forms are shown to an administrator, who can fix it); not_applicable - an app's action does not fit the files the person selected (its rule names other kinds of file); the e2e request codes (kind_mismatch, not_requestable, path_missing, too_many_pending) - an encryption request that no longer fits the folder. The app doors (an app's action, screen or save): permission_denied, outside_root (a key limited to one folder), app_input_denied, app_folder_denied, app_save_denied, app_no_lookup, action_admin_only - who may not; action_unavailable, action_from_app, app_not_running, app_screen_missing, save_gone - what is not there; app_encrypted_read / app_encrypted_write - an encrypted folder the server has no key to; app_encrypted_file_read / app_encrypted_file_write - a single encrypted file (a .fxe) it has no key to; app_e2e_off, app_e2e_vault, app_e2e_not_encrypted - an app's interface editing a file of an encrypted folder, which the browser decrypts and encrypts again (an administrator turned that off; a vault, whose files an app is handed by the browser from the vault itself and never through these doors; a save that arrived unencrypted); app_save_changed - an app's save over a file that changed since the app opened it; app_save_option - the app asked to save in a way filex does not know (the words beside and copy are an option's own: keep them); app_save_beside_denied, app_save_conflict_denied - a save the office editor writes as a new file beside the document (in another format, or as a conflict copy because the document changed) by a person who may not create files there; app_save_beside_encrypted - the same in an encrypted folder, where a file is saved only in its own format; app_save_beside_bytes - the app named a format and sent something else; app_csv_delimiter, app_csv_encoding, app_csv_bom, app_csv_eol - an app's save of a .csv whose bytes are not what the app said about them (its delimiter, encoding, byte order mark, line ends), so nothing was written; app_csv_unreadable - its bytes are not text filex can read for the file; app_csv_unencodable - the file's encoding cannot hold a character of the save; app_csv_not_text - a spreadsheet package where CSV text belongs; csv_declaration - the app's description of its CSV could not be read; handler_off - an administrator turned the app off for a file type; not_granted - the app was not given a right at install; folder_not_offered, bad_folder - the result's folder; app_kind_unsaved, save_failed - a save; storage_unavailable - a storage that cannot be reached. The app store screen: store_screen_hidden, store_unknown, store_app_unknown; demo_store - a public demo; lock_none - an administrator's unlock found nothing locked. A request filex could not read (bad_json, bad_id, bad_body, bad_multipart, bad_path, bad_name, storage_required, unknown_storage, mixed_storages) or a server fault (internal_error, queue_unavailable, spool_unavailable) says so plainly; an app door's limits (too_many_paths, params_too_large, too_large, chunk_too_large, offset); the Default apps rules (rule_*, bad_file_kind, open_or_thumbnail, default_apps_*); an app's thumbnail limits (out_of_range); no_share_viewer - an administrator tried to let an app run on share links, and the app has no viewer that could."
     },
+    "server.error.short_code_too_long": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bu kod çok uzun: kendi kodunuz en çok 128 bayt olabilir.",
+      "about": "A refusal or a failed job, said to the person who asked: the file manager, the admin panel, the desktop app, the command line and an AI agent all show this sentence as it is (the API answers it in `message` beside a stable code in `error`). One or two sentences: what happened and, where it applies, what to do. The key's last part is the code: read_only - the storage takes no writes; quota_exceeded - the owner's quota is full; name_taken - something already has the name; name_not_allowed - a name no door of filex lets a file be given (empty, holding / or \\ or NUL, . or .. or only dots and spaces); name_too_long - a name longer than the storage holds; locked - an app holds the file; reserved_name - the name is one filex keeps for itself; not_cancellable / finished - a queued job cannot be stopped / is over; timeout, out_of_memory, crashed, app_removed, action_removed, engine_missing, office_unconfigured - why an app's job failed (the _admin forms are shown to an administrator, who can fix it); not_applicable - an app's action does not fit the files the person selected (its rule names other kinds of file); the e2e request codes (kind_mismatch, not_requestable, path_missing, too_many_pending) - an encryption request that no longer fits the folder. The app doors (an app's action, screen or save): permission_denied, outside_root (a key limited to one folder), app_input_denied, app_folder_denied, app_save_denied, app_no_lookup, action_admin_only - who may not; action_unavailable, action_from_app, app_not_running, app_screen_missing, save_gone - what is not there; app_encrypted_read / app_encrypted_write - an encrypted folder the server has no key to; app_encrypted_file_read / app_encrypted_file_write - a single encrypted file (a .fxe) it has no key to; app_e2e_off, app_e2e_vault, app_e2e_not_encrypted - an app's interface editing a file of an encrypted folder, which the browser decrypts and encrypts again (an administrator turned that off; a vault, whose files an app is handed by the browser from the vault itself and never through these doors; a save that arrived unencrypted); app_save_changed - an app's save over a file that changed since the app opened it; app_save_option - the app asked to save in a way filex does not know (the words beside and copy are an option's own: keep them); app_save_beside_denied, app_save_conflict_denied - a save the office editor writes as a new file beside the document (in another format, or as a conflict copy because the document changed) by a person who may not create files there; app_save_beside_encrypted - the same in an encrypted folder, where a file is saved only in its own format; app_save_beside_bytes - the app named a format and sent something else; app_csv_delimiter, app_csv_encoding, app_csv_bom, app_csv_eol - an app's save of a .csv whose bytes are not what the app said about them (its delimiter, encoding, byte order mark, line ends), so nothing was written; app_csv_unreadable - its bytes are not text filex can read for the file; app_csv_unencodable - the file's encoding cannot hold a character of the save; app_csv_not_text - a spreadsheet package where CSV text belongs; csv_declaration - the app's description of its CSV could not be read; handler_off - an administrator turned the app off for a file type; not_granted - the app was not given a right at install; folder_not_offered, bad_folder - the result's folder; app_kind_unsaved, save_failed - a save; storage_unavailable - a storage that cannot be reached. The app store screen: store_screen_hidden, store_unknown, store_app_unknown; demo_store - a public demo; lock_none - an administrator's unlock found nothing locked. A request filex could not read (bad_json, bad_id, bad_body, bad_multipart, bad_path, bad_name, storage_required, unknown_storage, mixed_storages) or a server fault (internal_error, queue_unavailable, spool_unavailable) says so plainly; an app door's limits (too_many_paths, params_too_large, too_large, chunk_too_large, offset); the Default apps rules (rule_*, bad_file_kind, open_or_thumbnail, default_apps_*); an app's thumbnail limits (out_of_range); no_share_viewer - an administrator tried to let an app run on share links, and the app has no viewer that could."
+    },
     "server.error.short_link_host_invalid": {
       "in": "server",
       "syntax": "server",
@@ -40245,6 +40931,45 @@
       "tr": "filex hesabınız oluşturuldu",
       "about": "Email: an administrator created an account for the recipient while inviting them; it carries a temporary password. In the language the inviting administrator's screen is in (the new account starts in it too). Subject line."
     },
+    "server.mail.account_verify.approval": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Ardından, oturum açabilmeniz için bir yönetici hesabı onaylar.",
+      "about": "Email: somebody signed up on the sign-in page with the recipient's address (open registration); it carries the link that confirms the address and opens the account. In the language of the sign-in page the person signed up on."
+    },
+    "server.mail.account_verify.button": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Adresimi doğrula",
+      "about": "Email: somebody signed up on the sign-in page with the recipient's address (open registration); it carries the link that confirms the address and opens the account. In the language of the sign-in page the person signed up on."
+    },
+    "server.mail.account_verify.how": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Hesabı açmak için adresi doğrulayın:",
+      "about": "Email: somebody signed up on the sign-in page with the recipient's address (open registration); it carries the link that confirms the address and opens the account. In the language of the sign-in page the person signed up on."
+    },
+    "server.mail.account_verify.ignore": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Hesabı siz oluşturmadıysanız bu postayı yok sayın: hesap kapalı kalır.",
+      "about": "Email: somebody signed up on the sign-in page with the recipient's address (open registration); it carries the link that confirms the address and opens the account. In the language of the sign-in page the person signed up on."
+    },
+    "server.mail.account_verify.intro": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Oturum açma sayfasında bu adresle ({email}) bir filex hesabı oluşturuldu.",
+      "about": "Email: somebody signed up on the sign-in page with the recipient's address (open registration); it carries the link that confirms the address and opens the account. In the language of the sign-in page the person signed up on.",
+      "vars": {
+        "email": "the email address of the new account"
+      }
+    },
+    "server.mail.account_verify.subject": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "E-posta adresinizi doğrulayın",
+      "about": "Email: somebody signed up on the sign-in page with the recipient's address (open registration); it carries the link that confirms the address and opens the account. In the language of the sign-in page the person signed up on. Subject line."
+    },
     "server.mail.app_footer": {
       "in": "server",
       "syntax": "server",
@@ -40741,6 +41466,66 @@
       "syntax": "server",
       "tr": "Adını bildirmeyen bir uygulama",
       "about": "The page filex shows in the browser when an AI app (an MCP client such as Claude or an editor) asks, with OAuth, to use a person's files: the consent page (title, asks, self_named, can, the list of scope.* lines, return, the two buttons allow/deny, revoke) and the page that says why the request cannot go on (error_title and one error.*). \"API keys\" is the name of the explorer's panel where the person's keys and these connections are listed; keep the word the interface uses there."
+    },
+    "server.new_accounts.admin_group": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bu grup üyelerini yönetici yapar: yeni bir hesap bu grupla başlayamaz.",
+      "about": "Admin → Settings → New accounts: why the role, a group or a storage row chosen for new accounts could not be saved. Shown beside the field."
+    },
+    "server.new_accounts.bad_level": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Görüntüleyen, Düzenleyen ya da Sahip seçin.",
+      "about": "Admin → Settings → New accounts: why the role, a group or a storage row chosen for new accounts could not be saved. Shown beside the field."
+    },
+    "server.new_accounts.bad_path": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Klasör, deponun içinde bir yol olmalı.",
+      "about": "Admin → Settings → New accounts: why the role, a group or a storage row chosen for new accounts could not be saved. Shown beside the field."
+    },
+    "server.new_accounts.directory_group": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bu grup bir dizinden geliyor ve üyelerini dizin senkronu belirler: yeni bir hesap bu grupla başlayamaz.",
+      "about": "Admin → Settings → New accounts: why the role, a group or a storage row chosen for new accounts could not be saved. Shown beside the field."
+    },
+    "server.new_accounts.rbac_off": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bu depoda öğe başına erişim denetimi kapalı: her hesap ona zaten erişir.",
+      "about": "Admin → Settings → New accounts: why the role, a group or a storage row chosen for new accounts could not be saved. Shown beside the field."
+    },
+    "server.new_accounts.rbac_off_folder": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bu depoda öğe başına erişim denetimi kapalı: her hesap içindeki her klasöre erişir, bu yüzden oradaki bir klasör kimsenin kendine ait olamaz. Erişim denetimi açık bir depo seçin.",
+      "about": "Admin → Settings → New accounts: why the role, a group or a storage row chosen for new accounts could not be saved. Shown beside the field."
+    },
+    "server.new_accounts.unknown_group": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bu grup artık yok. Listeden çıkarın.",
+      "about": "Admin → Settings → New accounts: why the role, a group or a storage row chosen for new accounts could not be saved. Shown beside the field."
+    },
+    "server.new_accounts.unknown_role": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bu rol artık yok. Başka bir rol seçin.",
+      "about": "Admin → Settings → New accounts: why the role, a group or a storage row chosen for new accounts could not be saved. Shown beside the field."
+    },
+    "server.new_accounts.unknown_storage": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bu depo artık yok. Satırı kaldırın.",
+      "about": "Admin → Settings → New accounts: why the role, a group or a storage row chosen for new accounts could not be saved. Shown beside the field."
+    },
+    "server.new_accounts.unknown_storage_folder": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bu depo artık yok. Başka bir depo seçin.",
+      "about": "Admin → Settings → New accounts: why the role, a group or a storage row chosen for new accounts could not be saved. Shown beside the field."
     },
     "server.newdoc.withheld.admin": {
       "in": "server",
@@ -43530,6 +44315,100 @@
       "tr": "Dosya hazırlanıyor…",
       "about": "Public page: a shared folder is being packed into a ZIP. zip_hint is the whole sentence and {link} is where the link goes - put it where your language puts it; zip_link is the words inside that link."
     },
+    "server.public_address.fragment": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "# işaretinden sonrasını çıkarın: adres yalnızca filex'in açıldığı yerdir.",
+      "about": "Admin panel → Settings → General → Public address (the address every link filex hands out is built on, e.g. https://files.example.com): why the address typed was refused, shown under the field when saving. One short sentence; FILEX_PUBLIC_URL, FILEX_BASE_PATH, config.yaml and public_url are names, never translated."
+    },
+    "server.public_address.host": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "{entry} bir sunucu adı değil.",
+      "about": "Admin panel → Settings → General → Public address (the address every link filex hands out is built on, e.g. https://files.example.com): why the address typed was refused, shown under the field when saving. One short sentence; FILEX_PUBLIC_URL, FILEX_BASE_PATH, config.yaml and public_url are names, never translated.",
+      "vars": {
+        "entry": "the server-name part of the address typed, e.g. files example.com"
+      }
+    },
+    "server.public_address.not_url": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "{entry}, https://files.example.com gibi bir adres değil.",
+      "about": "Admin panel → Settings → General → Public address (the address every link filex hands out is built on, e.g. https://files.example.com): why the address typed was refused, shown under the field when saving. One short sentence; FILEX_PUBLIC_URL, FILEX_BASE_PATH, config.yaml and public_url are names, never translated.",
+      "vars": {
+        "entry": "what the administrator typed as the public address, e.g. files.example.com"
+      }
+    },
+    "server.public_address.path_base": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "filex {base} altında sunuluyor; adres {path} ile değil, {base} ile biter.",
+      "about": "Admin panel → Settings → General → Public address (the address every link filex hands out is built on, e.g. https://files.example.com): why the address typed was refused, shown under the field when saving. One short sentence; FILEX_PUBLIC_URL, FILEX_BASE_PATH, config.yaml and public_url are names, never translated.",
+      "vars": {
+        "base": "the path filex is served under, e.g. /filex",
+        "path": "the path the address typed ends with, e.g. /files"
+      }
+    },
+    "server.public_address.path_invalid": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "{entry}, filex'in altında sunulabileceği bir yol değil.",
+      "about": "Admin panel → Settings → General → Public address (the address every link filex hands out is built on, e.g. https://files.example.com): why the address typed was refused, shown under the field when saving. One short sentence; FILEX_PUBLIC_URL, FILEX_BASE_PATH, config.yaml and public_url are names, never translated.",
+      "vars": {
+        "entry": "the path part of the address typed, e.g. /a//b"
+      }
+    },
+    "server.public_address.path_root": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "filex adresin kökünde sunuluyor, {path} kısmını çıkarın. {path} altında sunmak için FILEX_BASE_PATH={path} ayarlayıp filex'i yeniden başlatın.",
+      "about": "Admin panel → Settings → General → Public address (the address every link filex hands out is built on, e.g. https://files.example.com): why the address typed was refused, shown under the field when saving. One short sentence; FILEX_PUBLIC_URL, FILEX_BASE_PATH, config.yaml and public_url are names, never translated.",
+      "vars": {
+        "path": "the path the address typed ends with, e.g. /files"
+      }
+    },
+    "server.public_address.pinned": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Adres sunucunun yapılandırmasında ({name}) ayarlı; orada değiştirilir.",
+      "about": "Admin panel → Settings → General → Public address (the address every link filex hands out is built on, e.g. https://files.example.com): why the address typed was refused, shown under the field when saving. One short sentence; FILEX_PUBLIC_URL, FILEX_BASE_PATH, config.yaml and public_url are names, never translated.",
+      "vars": {
+        "name": "where the address is set: FILEX_PUBLIC_URL or public_url (config.yaml)"
+      }
+    },
+    "server.public_address.query": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "? işaretinden sonrasını çıkarın: adres yalnızca filex'in açıldığı yerdir.",
+      "about": "Admin panel → Settings → General → Public address (the address every link filex hands out is built on, e.g. https://files.example.com): why the address typed was refused, shown under the field when saving. One short sentence; FILEX_PUBLIC_URL, FILEX_BASE_PATH, config.yaml and public_url are names, never translated."
+    },
+    "server.public_address.scheme": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Adres http:// ya da https:// ile başlar.",
+      "about": "Admin panel → Settings → General → Public address (the address every link filex hands out is built on, e.g. https://files.example.com): why the address typed was refused, shown under the field when saving. One short sentence; FILEX_PUBLIC_URL, FILEX_BASE_PATH, config.yaml and public_url are names, never translated."
+    },
+    "server.public_address.taken": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "{entry} uygulama ekranlarının ya da ofis düzenleyicisinin adresi; filex'in kendi adresi başka olmalı.",
+      "about": "Admin panel → Settings → General → Public address (the address every link filex hands out is built on, e.g. https://files.example.com): why the address typed was refused, shown under the field when saving. One short sentence; FILEX_PUBLIC_URL, FILEX_BASE_PATH, config.yaml and public_url are names, never translated.",
+      "vars": {
+        "entry": "an address, e.g. https://apps.example.com"
+      }
+    },
+    "server.public_address.userinfo": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Adrese kullanıcı adı ya da parola yazmayın.",
+      "about": "Admin panel → Settings → General → Public address (the address every link filex hands out is built on, e.g. https://files.example.com): why the address typed was refused, shown under the field when saving. One short sentence; FILEX_PUBLIC_URL, FILEX_BASE_PATH, config.yaml and public_url are names, never translated."
+    },
+    "server.register.rate_limited": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bu ağdan çok fazla kayıt yapıldı. Daha sonra yeniden deneyin.",
+      "about": "The sign-up form on the sign-in page (open registration): what it answers when a network has sent too many sign-ups."
+    },
     "server.route.busy_text": {
       "in": "server",
       "syntax": "server",
@@ -45856,7 +46735,7 @@
     "settings.envOnlyNote": {
       "in": "admin",
       "syntax": "vue-i18n",
-      "tr": "Genel URL ve log seviyesi bu sayfadan değil ortam değişkenlerinden ayarlanır (FILEX_PUBLIC_URL, FILEX_LOG_LEVEL) - bkz. docs/CONFIGURATION.md.",
+      "tr": "Log seviyesi bu sayfadan değil bir ortam değişkeninden ayarlanır (FILEX_LOG_LEVEL) - bkz. docs/CONFIGURATION.md.",
       "where": [
         "web/src/views/Settings.vue"
       ]
@@ -46013,6 +46892,143 @@
       "tr": "Liste",
       "where": [
         "web/src/components/settings/FolderViewCard.vue"
+      ]
+    },
+    "settings.publicAddress.clear": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Temizle",
+      "where": [
+        "web/src/components/settings/PublicAddressCard.vue"
+      ]
+    },
+    "settings.publicAddress.cleared": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Genel adres temizlendi",
+      "where": [
+        "web/src/components/settings/PublicAddressCard.vue"
+      ]
+    },
+    "settings.publicAddress.help": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "İnsanların bu filex'i açtığı adres. Her paylaşım bağlantısı, dosya isteme bağlantısı, kısa bağlantı ve e-postadaki her bağlantı bu adres üzerine kurulur.",
+      "where": [
+        "web/src/components/settings/PublicAddressCard.vue"
+      ]
+    },
+    "settings.publicAddress.hint": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Örneğin https://files.example.com - http yalnızca yerel ağda.",
+      "where": [
+        "web/src/components/settings/PublicAddressCard.vue"
+      ]
+    },
+    "settings.publicAddress.hintBase": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "filex {path} altında sunuluyor, bu yüzden adres bununla biter (yazmazsanız eklenir).",
+      "where": [
+        "web/src/components/settings/PublicAddressCard.vue"
+      ]
+    },
+    "settings.publicAddress.label": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Genel adres",
+      "where": [
+        "web/src/components/settings/PublicAddressCard.vue"
+      ]
+    },
+    "settings.publicAddress.pinned": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "{source} ile ayarlı ve orada değiştirilir. Bu sayfadan değiştirilemez.",
+      "where": [
+        "web/src/components/settings/PublicAddressCard.vue"
+      ]
+    },
+    "settings.publicAddress.saved": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Genel adres kaydedildi",
+      "where": [
+        "web/src/components/settings/PublicAddressCard.vue"
+      ]
+    },
+    "settings.publicAddress.sourceConfig": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "yapılandırma dosyasındaki {name}",
+      "where": [
+        "web/src/components/settings/PublicAddressCard.vue"
+      ]
+    },
+    "settings.publicAddress.sourceEnv": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "{name} ortam değişkeni",
+      "where": [
+        "web/src/components/settings/PublicAddressCard.vue"
+      ]
+    },
+    "settings.publicAddress.stateSet": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Ayarlı",
+      "where": [
+        "web/src/components/settings/PublicAddressCard.vue"
+      ]
+    },
+    "settings.publicAddress.stateUnset": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Ayarlı değil",
+      "where": [
+        "web/src/components/settings/PublicAddressCard.vue"
+      ]
+    },
+    "settings.publicAddress.storedOverridden": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Bu sayfada daha önce kaydedilen adres ({url}) o ayar dururken uygulanmaz.",
+      "where": [
+        "web/src/components/settings/PublicAddressCard.vue"
+      ]
+    },
+    "settings.publicAddress.suggestion": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Bu sayfayı şu adresten açtınız:",
+      "where": [
+        "web/src/components/settings/PublicAddressCard.vue"
+      ]
+    },
+    "settings.publicAddress.title": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Genel adres",
+      "where": [
+        "web/src/components/settings/PublicAddressCard.vue",
+        "web/src/lib/adminSearch.ts"
+      ]
+    },
+    "settings.publicAddress.unset": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Henüz ayarlı değil. Size gösterilen bağlantılar bu sayfayı açtığınız adresi kullanır, ama e-postadaki bağlantılar siz bir adres kaydedene kadar {guess} üzerine kurulur.",
+      "where": [
+        "web/src/components/settings/PublicAddressCard.vue"
+      ]
+    },
+    "settings.publicAddress.useSuggestion": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Bu adresi kullan",
+      "where": [
+        "web/src/components/settings/PublicAddressCard.vue"
       ]
     },
     "settings.savedOk": {
@@ -50138,6 +51154,11 @@
       "syntax": "vue-i18n",
       "tr": "Yeni hesap"
     },
+    "templates.name.mail_account_verify": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Kayıt doğrulaması"
+    },
     "templates.name.mail_app": {
       "in": "admin",
       "syntax": "vue-i18n",
@@ -53602,6 +54623,22 @@
         "web/src/views/Trash.vue"
       ]
     },
+    "trash.one_entry": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Çöp kutusundan tek bir öğe gösteriliyor.",
+      "where": [
+        "web/src/views/Trash.vue"
+      ]
+    },
+    "trash.one_entry_gone": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Bu öğe artık çöp kutusunda değil.",
+      "where": [
+        "web/src/views/Trash.vue"
+      ]
+    },
     "trash.purge": {
       "in": "admin",
       "syntax": "vue-i18n",
@@ -53706,6 +54743,14 @@
       "tr": "Bu öğe üzerinde zaten bir iş sürüyor",
       "where": [
         "packages/core/src/FileExplorer.vue",
+        "web/src/views/Trash.vue"
+      ]
+    },
+    "trash.show_all": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Tümünü göster",
+      "where": [
         "web/src/views/Trash.vue"
       ]
     },
@@ -55967,6 +57012,22 @@
         "web/src/views/UserEdit.vue"
       ]
     },
+    "users.account.pendingSignUpAbout": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Bu hesap oturum açma sayfasında oluşturuldu ve bir yöneticinin onayını bekliyor (Ayarlar → Yeni hesaplar). Hesabı açmak onu onaylar.",
+      "where": [
+        "web/src/views/UserEdit.vue"
+      ]
+    },
+    "users.account.unconfirmedAbout": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Bu hesap oturum açma sayfasında oluşturuldu ve adresine gönderilen doğrulama bağlantısı henüz açılmadı. Hesabı açmak, doğrulama olmadan onaylar.",
+      "where": [
+        "web/src/views/UserEdit.vue"
+      ]
+    },
     "users.add.access.invite": {
       "in": "admin",
       "syntax": "vue-i18n",
@@ -56262,6 +57323,22 @@
         "web/src/views/Users.vue"
       ]
     },
+    "users.filter.anyState": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Tüm hesaplar",
+      "where": [
+        "web/src/views/Users.vue"
+      ]
+    },
+    "users.filter.waiting": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Bekleyenler ({count})",
+      "where": [
+        "web/src/views/Users.vue"
+      ]
+    },
     "users.groupRoleConfirm": {
       "in": "admin",
       "syntax": "vue-i18n",
@@ -56412,6 +57489,7 @@
       "syntax": "vue-i18n",
       "tr": "Kullanıcı",
       "where": [
+        "web/src/components/settings/NewAccountsCard.vue",
         "web/src/views/Roles.vue",
         "web/src/views/UserEdit.vue",
         "web/src/views/Users.vue"
@@ -56422,6 +57500,7 @@
       "syntax": "vue-i18n",
       "tr": "İzleyici",
       "where": [
+        "web/src/components/settings/NewAccountsCard.vue",
         "web/src/views/Roles.vue",
         "web/src/views/UserEdit.vue",
         "web/src/views/Users.vue"
@@ -56499,10 +57578,34 @@
         "web/src/views/Users.vue"
       ]
     },
+    "users.status.pendingSignUpTitle": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Oturum açma sayfasında kaydoldu ve bir yöneticiyi bekliyor. Onaylamak için hesabı açın.",
+      "where": [
+        "web/src/views/Users.vue"
+      ]
+    },
     "users.status.pendingTitle": {
       "in": "admin",
       "syntax": "vue-i18n",
       "tr": "Kimlik sağlayıcısı e-posta adresini doğrulanmış olarak bildirmeyen bir SSO oturum açışıyla devre dışı açıldı. Onaylamak için hesabı açın.",
+      "where": [
+        "web/src/views/Users.vue"
+      ]
+    },
+    "users.status.unconfirmed": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "E-posta doğrulanmadı",
+      "where": [
+        "web/src/views/Users.vue"
+      ]
+    },
+    "users.status.unconfirmedTitle": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Oturum açma sayfasında kaydoldu ve adresine gönderilen doğrulama bağlantısını henüz açmadı. Hesabı açmak, doğrulama olmadan onaylar.",
       "where": [
         "web/src/views/Users.vue"
       ]
