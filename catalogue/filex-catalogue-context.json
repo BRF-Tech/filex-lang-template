@@ -1,5 +1,5 @@
 {
-  "filex": "0.64.0",
+  "filex": "0.65.0",
   "about": "Every key filex has - the interface and the text the server writes. `in`: explorer (plain {name} placeholders, @ | literal) · admin (vue-i18n: write {'@'} for @) · both (no @, | or {'…'} at all) · server (emails, public pages, notifications: {name} only, and exactly the placeholders of the English). `plural`: the key takes plural forms - explorer/server: extra keys <key>_zero|_one|_two|_few|_many for the categories your language has (the plain key is `other`); admin: `|`-separated forms, one per category, in CLDR order. `plural_categories`: which categories a language has. `tr`: the Turkish reference. docs: https://docs.filex.sh/PLUGIN-KIT#writing-a-language-pack",
   "plural_categories": {
     "ar": [
@@ -13608,6 +13608,14 @@
       "in": "explorer",
       "syntax": "plain",
       "tr": "Tek bir klasörle sınırla (isteğe bağlı)",
+      "where": [
+        "packages/core/src/components/TokensPanel.vue"
+      ]
+    },
+    "conn.tokens.rootHint": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Anahtar o zaman yalnız bu klasöre ulaşır - API, WebDAV, SFTP ve FTPS üzerinden de. WebDAV, SFTP ve FTPS istemcisi klasöre giden yoldaki klasörleri görür, yanlarındakileri görmez; klasörün kendisini silemez, adını değiştiremez.",
       "where": [
         "packages/core/src/components/TokensPanel.vue"
       ]
@@ -49578,7 +49586,7 @@
     "storages.fieldHelp.smbRoot": {
       "in": "both",
       "syntax": "shared",
-      "tr": "Paylaşımın içindeki alt klasör. Paylaşımın tamamı için boş bırakın."
+      "tr": "Paylaşımın içindeki alt klasör. Zorunlu: filex paylaşımın kökünü asla bağlamaz - paylaşımdaki bütün klasörleri getirmek için “Birden çok klasörü tek seferde bağla”yı kullanın."
     },
     "storages.fieldHelp.smbShare": {
       "in": "both",
