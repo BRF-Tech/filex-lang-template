@@ -5855,6 +5855,8 @@
   "server.public.pin_wrong": "",
   "server.public.request_full": "",
   "server.public.served_by": "",
+  "server.public.shell_nojs": "",
+  "server.public.shell_nojs_link": "",
   "server.public.signing_in": "",
   "server.public.sso_done_body": "",
   "server.public.sso_done_title": "",

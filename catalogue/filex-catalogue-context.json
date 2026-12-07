@@ -1,5 +1,5 @@
 {
-  "filex": "0.65.0",
+  "filex": "0.65.1",
   "about": "Every key filex has - the interface and the text the server writes. `in`: explorer (plain {name} placeholders, @ | literal) · admin (vue-i18n: write {'@'} for @) · both (no @, | or {'…'} at all) · server (emails, public pages, notifications: {name} only, and exactly the placeholders of the English). `plural`: the key takes plural forms - explorer/server: extra keys <key>_zero|_one|_two|_few|_many for the categories your language has (the plain key is `other`); admin: `|`-separated forms, one per category, in CLDR order. `plural_categories`: which categories a language has. `tr`: the Turkish reference. docs: https://docs.filex.sh/PLUGIN-KIT#writing-a-language-pack",
   "plural_categories": {
     "ar": [
@@ -44166,6 +44166,21 @@
       "vars": {
         "name": "a file or folder name, as it is on disk"
       }
+    },
+    "server.public.shell_nojs": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "JavaScript olmadan bu bağlantı sade bir sayfa olarak açılır: {link}.",
+      "about": "Public link page (a share or a file request) in a browser that cannot run it - JavaScript is off, or an authenticating proxy keeps the page's scripts out: the sentence shown at the top of the page while the browser moves on, by itself, to the simple page filex keeps for such a browser (the file, a folder's list, an upload form). {link} is where the link goes - put it where your language puts it; shell_nojs_link is the words inside that link.",
+      "vars": {
+        "link": "a clickable link, already made - put it where your language puts it; the words inside it are their own key"
+      }
+    },
+    "server.public.shell_nojs_link": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "sade sayfayı açın",
+      "about": "Public link page (a share or a file request) in a browser that cannot run it - JavaScript is off, or an authenticating proxy keeps the page's scripts out: the sentence shown at the top of the page while the browser moves on, by itself, to the simple page filex keeps for such a browser (the file, a folder's list, an upload form). {link} is where the link goes - put it where your language puts it; shell_nojs_link is the words inside that link."
     },
     "server.public.signing_in": {
       "in": "server",
