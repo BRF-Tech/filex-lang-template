@@ -1,5 +1,5 @@
 {
-  "filex": "0.66.0",
+  "filex": "0.67.0",
   "about": "Every key filex has - the interface and the text the server writes. `in`: explorer (plain {name} placeholders, @ | literal) · admin (vue-i18n: write {'@'} for @) · both (no @, | or {'…'} at all) · server (emails, public pages, notifications: {name} only, and exactly the placeholders of the English). `plural`: the key takes plural forms - explorer/server: extra keys <key>_zero|_one|_two|_few|_many for the categories your language has (the plain key is `other`); admin: `|`-separated forms, one per category, in CLDR order. `plural_categories`: which categories a language has. `tr`: the Turkish reference. docs: https://docs.filex.sh/PLUGIN-KIT#writing-a-language-pack",
   "plural_categories": {
     "ar": [
@@ -9092,6 +9092,14 @@
         "web/src/components/DirectorySyncPanel.vue"
       ]
     },
+    "authProviders.sync.membersUnread": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Dizinin grupları geliyor ama üyeleri okunmuyor (group_attr kapalı ve group_filter yok): gruplar boş kalıyor, birine verilen rol ya da klasör kimseye ulaşmıyor.",
+      "where": [
+        "web/src/components/DirectorySyncPanel.vue"
+      ]
+    },
     "authProviders.sync.missing": {
       "in": "admin",
       "syntax": "vue-i18n",
@@ -12014,6 +12022,14 @@
         "packages/core/src/lib/connectionGuides.ts"
       ]
     },
+    "conn.guide.s3.fact.bucketVirtualHint": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Bu anahtarın yanıt verdiği kova adı. Başka hiçbir ada yanıt vermez, deponun kendi adına da.",
+      "where": [
+        "packages/core/src/lib/connectionGuides.ts"
+      ]
+    },
     "conn.guide.s3.fact.endpoint": {
       "in": "explorer",
       "syntax": "plain",
@@ -13291,6 +13307,22 @@
       "in": "explorer",
       "syntax": "plain",
       "tr": "S3 erişim anahtarları",
+      "where": [
+        "packages/core/src/components/S3KeysPanel.vue"
+      ]
+    },
+    "conn.s3keys.virtualBucket": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Sanal kova",
+      "where": [
+        "packages/core/src/components/S3KeysPanel.vue"
+      ]
+    },
+    "conn.s3keys.virtualBucketHint": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Anahtar yalnızca bu kova adına yanıt verir, böylece istemci gerçek kovayı hiç görmez. 3 ile 63 arası küçük harf, rakam ve tire; örneğin app-logs.",
       "where": [
         "packages/core/src/components/S3KeysPanel.vue"
       ]
@@ -14702,7 +14734,7 @@
     "demo.alsoIncluded": {
       "in": "admin",
       "syntax": "vue-i18n",
-      "tr": "Ayrıca: uygulamalar - izin incelemesinden geçerek kurulan WebAssembly eklentileri, e-İmza, Dönüştür, ofis düzenleyici, filextext, draw.io ve video oynatıcı ile birlikte · izin verdiğiniz bir uygulamayla bir dosyayı birlikte düzenleme ya da şifreli bir klasördeki dosyayı tarayıcınızda çözülmüş olarak açma · dil paketleri ve sağdan sola yerleşim · Görünüm ekranından kurum temaları · oluşturduğunuz bağlantılar, Paylaştıklarım'da · yükleyiciler - ShareX, curl ya da bir betik için, her yüklemeye bir bağlantıyla yanıt veren bir anahtar · düzenlenebilir bir şablon olarak her e-posta ve herkese açık sayfa · kişisel ve takım etiketleri · sembolik bağlantılı klasörler · klasör başına hatırlanan görünüm ve sıralama · roller, gruplar ve kişiye özel istisnalar, dosya ve klasör bazında erişim ve uygulamaların kendi izinleri · her kiracının kendi realm'iyle (oturum açma adıyla) çok kiracılık; kiracı kendi oturum açma sağlayıcılarını, alan adını ve sertifikasını kendisi yönetir · OIDC SSO, LDAP / Active Directory ve Windows ya da Linux hesabıyla oturum açma · IP izin listesiyle giriş denemesi sınırı · yerinde görüntüleyiciler ve düzenleyiciler, ofis düzenleyici uygulamasında ya da ONLYOFFICE ile Office belgeleri · ofis belgesi, SVG, HEIC, metin ve arşiv küçük resimleri, içine en son gelen dosyalarla çizilen klasörler · Varsayılan uygulamalar: bir dosya türünü hangi uygulamanın açacağı · + Yeni menüsünden belge oluşturma - Markdown, metin, CSV ve kod her yerde; Word, Excel, PowerPoint ve OpenDocument ise ONLYOFFICE bağlıyken ya da ofis düzenleyici uygulaması kuruluyken · tüm seçimi tek akışlı arşiv olarak indirme · çöp kutusu ve sürümleme · replikasyon · kotalar · denetim kaydı · webhook ve uygulama içi bildirimler · depolama eklentileri · canlı izlenen yerel depolar ve başka bir makinedeki disk için filex-watch · kalıcı işlem kuyruğu · depolama sağlayıcınızın kendi günlük raporundan üretilen kullanım ve maliyet görünümü.",
+      "tr": "Ayrıca: uygulamalar - izin incelemesinden geçerek kurulan WebAssembly eklentileri, e-İmza, Dönüştür, ofis düzenleyici, filextext, draw.io, video oynatıcı ve klasör renkleri ile birlikte · izin verdiğiniz bir uygulamayla bir dosyayı birlikte düzenleme ya da şifreli bir klasördeki dosyayı tarayıcınızda çözülmüş olarak açma · dil paketleri ve sağdan sola yerleşim · Görünüm ekranından kurum temaları · oluşturduğunuz bağlantılar, Paylaştıklarım'da · yükleyiciler - ShareX, curl ya da bir betik için, her yüklemeye bir bağlantıyla yanıt veren bir anahtar · düzenlenebilir bir şablon olarak her e-posta ve herkese açık sayfa · kişisel ve takım etiketleri · sembolik bağlantılı klasörler · klasör başına hatırlanan görünüm ve sıralama · roller, gruplar ve kişiye özel istisnalar, dosya ve klasör bazında erişim ve uygulamaların kendi izinleri · her kiracının kendi realm'iyle (oturum açma adıyla) çok kiracılık; kiracı kendi oturum açma sağlayıcılarını, alan adını ve sertifikasını kendisi yönetir · OIDC SSO, LDAP / Active Directory ve Windows ya da Linux hesabıyla oturum açma · IP izin listesiyle giriş denemesi sınırı · yerinde görüntüleyiciler ve düzenleyiciler, ofis düzenleyici uygulamasında ya da ONLYOFFICE ile Office belgeleri · ofis belgesi, SVG, HEIC, metin ve arşiv küçük resimleri, içine en son gelen dosyalarla çizilen klasörler · Varsayılan uygulamalar: bir dosya türünü hangi uygulamanın açacağı · + Yeni menüsünden belge oluşturma - Markdown, metin, CSV ve kod her yerde; Word, Excel, PowerPoint ve OpenDocument ise ONLYOFFICE bağlıyken ya da ofis düzenleyici uygulaması kuruluyken · tüm seçimi tek akışlı arşiv olarak indirme · çöp kutusu ve sürümleme · replikasyon · kotalar · denetim kaydı · webhook ve uygulama içi bildirimler · depolama eklentileri · canlı izlenen yerel depolar ve başka bir makinedeki disk için filex-watch · kalıcı işlem kuyruğu · depolama sağlayıcınızın kendi günlük raporundan üretilen kullanım ve maliyet görünümü.",
       "where": [
         "web/src/views/Login.vue"
       ]
@@ -40080,6 +40112,12 @@
       "tr": "Klasörü kök olarak göstermek için bir kova ve onun içinde düz bir yolla yazılmış bir klasör gerekir (apps/yedek; apps//yedek ya da apps/../yedek değil). İkisini de seçin ya da anahtarı bu seçenek olmadan oluşturun.",
       "about": "A refusal or a failed job, said to the person who asked: the file manager, the admin panel, the desktop app, the command line and an AI agent all show this sentence as it is (the API answers it in `message` beside a stable code in `error`). One or two sentences: what happened and, where it applies, what to do. The key's last part is the code: read_only - the storage takes no writes; quota_exceeded - the owner's quota is full; name_taken - something already has the name; name_not_allowed - a name no door of filex lets a file be given (empty, holding / or \\ or NUL, . or .. or only dots and spaces); name_too_long - a name longer than the storage holds; snapshot_failed - the version copy of a file a write would replace could not be taken, so the write did not happen; exists_check_failed - the storage could not say whether a name is free, so nothing was created; storage_too_large - a file larger than the storage itself takes (its own limit, not the owner's quota: a smaller file, or another storage); locked - an app holds the file; reserved_name - the name is one filex keeps for itself; not_cancellable / finished - a queued job cannot be stopped / is over; timeout, out_of_memory, crashed, app_removed, action_removed, engine_missing, office_unconfigured - why an app's job failed (the _admin forms are shown to an administrator, who can fix it); not_applicable - an app's action does not fit the files the person selected (its rule names other kinds of file); the e2e request codes (kind_mismatch, not_requestable, path_missing, too_many_pending) - an encryption request that no longer fits the folder. The app doors (an app's action, screen or save): permission_denied, outside_root (a key limited to one folder), app_input_denied, app_folder_denied, app_save_denied, app_no_lookup, action_admin_only - who may not; action_unavailable, action_from_app, app_not_running, app_screen_missing, save_gone - what is not there; app_encrypted_read / app_encrypted_write - an encrypted folder the server has no key to; app_encrypted_file_read / app_encrypted_file_write - a single encrypted file (a .fxe) it has no key to; app_e2e_off, app_e2e_vault, app_e2e_not_encrypted - an app's interface editing a file of an encrypted folder, which the browser decrypts and encrypts again (an administrator turned that off; a vault, whose files an app is handed by the browser from the vault itself and never through these doors; a save that arrived unencrypted); app_save_changed - an app's save over a file that changed since the app opened it; app_save_option - the app asked to save in a way filex does not know (the words beside and copy are an option's own: keep them); app_save_beside_denied, app_save_conflict_denied - a save the office editor writes as a new file beside the document (in another format, or as a conflict copy because the document changed) by a person who may not create files there; app_save_beside_encrypted - the same in an encrypted folder, where a file is saved only in its own format; app_save_beside_bytes - the app named a format and sent something else; app_csv_delimiter, app_csv_encoding, app_csv_bom, app_csv_eol - an app's save of a .csv whose bytes are not what the app said about them (its delimiter, encoding, byte order mark, line ends), so nothing was written; app_csv_unreadable - its bytes are not text filex can read for the file; app_csv_unencodable - the file's encoding cannot hold a character of the save; app_csv_not_text - a spreadsheet package where CSV text belongs; csv_declaration - the app's description of its CSV could not be read; handler_off - an administrator turned the app off for a file type; not_granted - the app was not given a right at install; folder_not_offered, bad_folder - the result's folder; app_kind_unsaved, save_failed - a save; storage_unavailable - a storage that cannot be reached. The app store screen: store_screen_hidden, store_unknown, store_app_unknown; demo_store - a public demo; lock_none - an administrator's unlock found nothing locked. A request filex could not read (bad_json, bad_id, bad_body, bad_multipart, bad_path, bad_name, storage_required, unknown_storage, mixed_storages) or a server fault (internal_error, queue_unavailable, spool_unavailable) says so plainly; an app door's limits (too_many_paths, params_too_large, too_large, chunk_too_large, offset); the Default apps rules (rule_*, bad_file_kind, open_or_thumbnail, default_apps_*); an app's thumbnail limits (out_of_range); no_share_viewer - an administrator tried to let an app run on share links, and the app has no viewer that could."
     },
+    "server.error.s3_key_virtual_bucket_invalid": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Sanal kova adı anahtarın kovasının yerine geçer, bu yüzden önce bir kova seçin. Ad 3 ile 63 arası küçük harf, rakam ve tireden oluşur, harf ya da rakamla başlayıp biter (app-logs); kovanın kendi adı olamaz, bir depolama uid'si biçiminde de olamaz.",
+      "about": "A refusal or a failed job, said to the person who asked: the file manager, the admin panel, the desktop app, the command line and an AI agent all show this sentence as it is (the API answers it in `message` beside a stable code in `error`). One or two sentences: what happened and, where it applies, what to do. The key's last part is the code: read_only - the storage takes no writes; quota_exceeded - the owner's quota is full; name_taken - something already has the name; name_not_allowed - a name no door of filex lets a file be given (empty, holding / or \\ or NUL, . or .. or only dots and spaces); name_too_long - a name longer than the storage holds; snapshot_failed - the version copy of a file a write would replace could not be taken, so the write did not happen; exists_check_failed - the storage could not say whether a name is free, so nothing was created; storage_too_large - a file larger than the storage itself takes (its own limit, not the owner's quota: a smaller file, or another storage); locked - an app holds the file; reserved_name - the name is one filex keeps for itself; not_cancellable / finished - a queued job cannot be stopped / is over; timeout, out_of_memory, crashed, app_removed, action_removed, engine_missing, office_unconfigured - why an app's job failed (the _admin forms are shown to an administrator, who can fix it); not_applicable - an app's action does not fit the files the person selected (its rule names other kinds of file); the e2e request codes (kind_mismatch, not_requestable, path_missing, too_many_pending) - an encryption request that no longer fits the folder. The app doors (an app's action, screen or save): permission_denied, outside_root (a key limited to one folder), app_input_denied, app_folder_denied, app_save_denied, app_no_lookup, action_admin_only - who may not; action_unavailable, action_from_app, app_not_running, app_screen_missing, save_gone - what is not there; app_encrypted_read / app_encrypted_write - an encrypted folder the server has no key to; app_encrypted_file_read / app_encrypted_file_write - a single encrypted file (a .fxe) it has no key to; app_e2e_off, app_e2e_vault, app_e2e_not_encrypted - an app's interface editing a file of an encrypted folder, which the browser decrypts and encrypts again (an administrator turned that off; a vault, whose files an app is handed by the browser from the vault itself and never through these doors; a save that arrived unencrypted); app_save_changed - an app's save over a file that changed since the app opened it; app_save_option - the app asked to save in a way filex does not know (the words beside and copy are an option's own: keep them); app_save_beside_denied, app_save_conflict_denied - a save the office editor writes as a new file beside the document (in another format, or as a conflict copy because the document changed) by a person who may not create files there; app_save_beside_encrypted - the same in an encrypted folder, where a file is saved only in its own format; app_save_beside_bytes - the app named a format and sent something else; app_csv_delimiter, app_csv_encoding, app_csv_bom, app_csv_eol - an app's save of a .csv whose bytes are not what the app said about them (its delimiter, encoding, byte order mark, line ends), so nothing was written; app_csv_unreadable - its bytes are not text filex can read for the file; app_csv_unencodable - the file's encoding cannot hold a character of the save; app_csv_not_text - a spreadsheet package where CSV text belongs; csv_declaration - the app's description of its CSV could not be read; handler_off - an administrator turned the app off for a file type; not_granted - the app was not given a right at install; folder_not_offered, bad_folder - the result's folder; app_kind_unsaved, save_failed - a save; storage_unavailable - a storage that cannot be reached. The app store screen: store_screen_hidden, store_unknown, store_app_unknown; demo_store - a public demo; lock_none - an administrator's unlock found nothing locked. A request filex could not read (bad_json, bad_id, bad_body, bad_multipart, bad_path, bad_name, storage_required, unknown_storage, mixed_storages) or a server fault (internal_error, queue_unavailable, spool_unavailable) says so plainly; an app door's limits (too_many_paths, params_too_large, too_large, chunk_too_large, offset); the Default apps rules (rule_*, bad_file_kind, open_or_thumbnail, default_apps_*); an app's thumbnail limits (out_of_range); no_share_viewer - an administrator tried to let an app run on share links, and the app has no viewer that could."
+    },
     "server.error.save_failed": {
       "in": "server",
       "syntax": "server",
@@ -40367,6 +40405,15 @@
       "syntax": "server",
       "tr": "Formda file adlı bir alan yok. Dosyayı file adlı bir alanda gönderin.",
       "about": "A refusal or a failed job, said to the person who asked: the file manager, the admin panel, the desktop app, the command line and an AI agent all show this sentence as it is (the API answers it in `message` beside a stable code in `error`). One or two sentences: what happened and, where it applies, what to do. The key's last part is the code: read_only - the storage takes no writes; quota_exceeded - the owner's quota is full; name_taken - something already has the name; name_not_allowed - a name no door of filex lets a file be given (empty, holding / or \\ or NUL, . or .. or only dots and spaces); name_too_long - a name longer than the storage holds; snapshot_failed - the version copy of a file a write would replace could not be taken, so the write did not happen; exists_check_failed - the storage could not say whether a name is free, so nothing was created; storage_too_large - a file larger than the storage itself takes (its own limit, not the owner's quota: a smaller file, or another storage); locked - an app holds the file; reserved_name - the name is one filex keeps for itself; not_cancellable / finished - a queued job cannot be stopped / is over; timeout, out_of_memory, crashed, app_removed, action_removed, engine_missing, office_unconfigured - why an app's job failed (the _admin forms are shown to an administrator, who can fix it); not_applicable - an app's action does not fit the files the person selected (its rule names other kinds of file); the e2e request codes (kind_mismatch, not_requestable, path_missing, too_many_pending) - an encryption request that no longer fits the folder. The app doors (an app's action, screen or save): permission_denied, outside_root (a key limited to one folder), app_input_denied, app_folder_denied, app_save_denied, app_no_lookup, action_admin_only - who may not; action_unavailable, action_from_app, app_not_running, app_screen_missing, save_gone - what is not there; app_encrypted_read / app_encrypted_write - an encrypted folder the server has no key to; app_encrypted_file_read / app_encrypted_file_write - a single encrypted file (a .fxe) it has no key to; app_e2e_off, app_e2e_vault, app_e2e_not_encrypted - an app's interface editing a file of an encrypted folder, which the browser decrypts and encrypts again (an administrator turned that off; a vault, whose files an app is handed by the browser from the vault itself and never through these doors; a save that arrived unencrypted); app_save_changed - an app's save over a file that changed since the app opened it; app_save_option - the app asked to save in a way filex does not know (the words beside and copy are an option's own: keep them); app_save_beside_denied, app_save_conflict_denied - a save the office editor writes as a new file beside the document (in another format, or as a conflict copy because the document changed) by a person who may not create files there; app_save_beside_encrypted - the same in an encrypted folder, where a file is saved only in its own format; app_save_beside_bytes - the app named a format and sent something else; app_csv_delimiter, app_csv_encoding, app_csv_bom, app_csv_eol - an app's save of a .csv whose bytes are not what the app said about them (its delimiter, encoding, byte order mark, line ends), so nothing was written; app_csv_unreadable - its bytes are not text filex can read for the file; app_csv_unencodable - the file's encoding cannot hold a character of the save; app_csv_not_text - a spreadsheet package where CSV text belongs; csv_declaration - the app's description of its CSV could not be read; handler_off - an administrator turned the app off for a file type; not_granted - the app was not given a right at install; folder_not_offered, bad_folder - the result's folder; app_kind_unsaved, save_failed - a save; storage_unavailable - a storage that cannot be reached. The app store screen: store_screen_hidden, store_unknown, store_app_unknown; demo_store - a public demo; lock_none - an administrator's unlock found nothing locked. A request filex could not read (bad_json, bad_id, bad_body, bad_multipart, bad_path, bad_name, storage_required, unknown_storage, mixed_storages) or a server fault (internal_error, queue_unavailable, spool_unavailable) says so plainly; an app door's limits (too_many_paths, params_too_large, too_large, chunk_too_large, offset); the Default apps rules (rule_*, bad_file_kind, open_or_thumbnail, default_apps_*); an app's thumbnail limits (out_of_range); no_share_viewer - an administrator tried to let an app run on share links, and the app has no viewer that could."
+    },
+    "server.error.upload_store_failed": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Dosya alındı ama depoya kaydedilemedi. Yeniden yükleyin; yine olmazsa yöneticinize şu istek kimliğini verin: {request_id}.",
+      "about": "A refusal or a failed job, said to the person who asked: the file manager, the admin panel, the desktop app, the command line and an AI agent all show this sentence as it is (the API answers it in `message` beside a stable code in `error`). One or two sentences: what happened and, where it applies, what to do. The key's last part is the code: read_only - the storage takes no writes; quota_exceeded - the owner's quota is full; name_taken - something already has the name; name_not_allowed - a name no door of filex lets a file be given (empty, holding / or \\ or NUL, . or .. or only dots and spaces); name_too_long - a name longer than the storage holds; snapshot_failed - the version copy of a file a write would replace could not be taken, so the write did not happen; exists_check_failed - the storage could not say whether a name is free, so nothing was created; storage_too_large - a file larger than the storage itself takes (its own limit, not the owner's quota: a smaller file, or another storage); locked - an app holds the file; reserved_name - the name is one filex keeps for itself; not_cancellable / finished - a queued job cannot be stopped / is over; timeout, out_of_memory, crashed, app_removed, action_removed, engine_missing, office_unconfigured - why an app's job failed (the _admin forms are shown to an administrator, who can fix it); not_applicable - an app's action does not fit the files the person selected (its rule names other kinds of file); the e2e request codes (kind_mismatch, not_requestable, path_missing, too_many_pending) - an encryption request that no longer fits the folder. The app doors (an app's action, screen or save): permission_denied, outside_root (a key limited to one folder), app_input_denied, app_folder_denied, app_save_denied, app_no_lookup, action_admin_only - who may not; action_unavailable, action_from_app, app_not_running, app_screen_missing, save_gone - what is not there; app_encrypted_read / app_encrypted_write - an encrypted folder the server has no key to; app_encrypted_file_read / app_encrypted_file_write - a single encrypted file (a .fxe) it has no key to; app_e2e_off, app_e2e_vault, app_e2e_not_encrypted - an app's interface editing a file of an encrypted folder, which the browser decrypts and encrypts again (an administrator turned that off; a vault, whose files an app is handed by the browser from the vault itself and never through these doors; a save that arrived unencrypted); app_save_changed - an app's save over a file that changed since the app opened it; app_save_option - the app asked to save in a way filex does not know (the words beside and copy are an option's own: keep them); app_save_beside_denied, app_save_conflict_denied - a save the office editor writes as a new file beside the document (in another format, or as a conflict copy because the document changed) by a person who may not create files there; app_save_beside_encrypted - the same in an encrypted folder, where a file is saved only in its own format; app_save_beside_bytes - the app named a format and sent something else; app_csv_delimiter, app_csv_encoding, app_csv_bom, app_csv_eol - an app's save of a .csv whose bytes are not what the app said about them (its delimiter, encoding, byte order mark, line ends), so nothing was written; app_csv_unreadable - its bytes are not text filex can read for the file; app_csv_unencodable - the file's encoding cannot hold a character of the save; app_csv_not_text - a spreadsheet package where CSV text belongs; csv_declaration - the app's description of its CSV could not be read; handler_off - an administrator turned the app off for a file type; not_granted - the app was not given a right at install; folder_not_offered, bad_folder - the result's folder; app_kind_unsaved, save_failed - a save; storage_unavailable - a storage that cannot be reached. The app store screen: store_screen_hidden, store_unknown, store_app_unknown; demo_store - a public demo; lock_none - an administrator's unlock found nothing locked. A request filex could not read (bad_json, bad_id, bad_body, bad_multipart, bad_path, bad_name, storage_required, unknown_storage, mixed_storages) or a server fault (internal_error, queue_unavailable, spool_unavailable) says so plainly; an app door's limits (too_many_paths, params_too_large, too_large, chunk_too_large, offset); the Default apps rules (rule_*, bad_file_kind, open_or_thumbnail, default_apps_*); an app's thumbnail limits (out_of_range); no_share_viewer - an administrator tried to let an app run on share links, and the app has no viewer that could.",
+      "vars": {
+        "request_id": "the id the server's log keeps this failure under, 16 hexadecimal characters, e.g. 3f9a1c0b7d2e4a51 - keep it exactly as written"
+      }
     },
     "server.error.upload_too_large": {
       "in": "server",
@@ -48739,6 +48786,14 @@
       "syntax": "plain",
       "tr": "Yeniden dene"
     },
+    "spring.opened": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "{name} açıldı",
+      "where": [
+        "packages/core/src/components/FilePane.vue"
+      ]
+    },
     "star.failed": {
       "in": "explorer",
       "syntax": "plain",
@@ -56967,6 +57022,42 @@
       "where": [
         "packages/core/src/components/UserSettingsDialog.vue"
       ]
+    },
+    "userSettings.prefs.springLoad": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Sürüklerken klasörleri aç",
+      "where": [
+        "packages/core/src/components/UserSettingsDialog.vue"
+      ]
+    },
+    "userSettings.prefs.springLoadHint": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Sürüklediğiniz dosyayı ya da klasörü bir klasörün üzerinde tutun, klasör açılsın; böylece onu tek hamlede ağacın derinlerine bırakabilirsiniz. Bilgisayarınızdan sürüklenen dosyalar da ana bölmede klasörleri açar.",
+      "where": [
+        "packages/core/src/components/UserSettingsDialog.vue"
+      ]
+    },
+    "userSettings.prefs.springLoad_long": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Yavaş"
+    },
+    "userSettings.prefs.springLoad_normal": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Kısa bir an sonra"
+    },
+    "userSettings.prefs.springLoad_off": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Kapalı"
+    },
+    "userSettings.prefs.springLoad_short": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Hızlı"
     },
     "userSettings.prefs.startPage": {
       "in": "both",
