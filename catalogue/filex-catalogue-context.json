@@ -1,5 +1,5 @@
 {
-  "filex": "0.67.0",
+  "filex": "0.68.0",
   "about": "Every key filex has - the interface and the text the server writes. `in`: explorer (plain {name} placeholders, @ | literal) · admin (vue-i18n: write {'@'} for @) · both (no @, | or {'…'} at all) · server (emails, public pages, notifications: {name} only, and exactly the placeholders of the English). `plural`: the key takes plural forms - explorer/server: extra keys <key>_zero|_one|_two|_few|_many for the categories your language has (the plain key is `other`); admin: `|`-separated forms, one per category, in CLDR order. `plural_categories`: which categories a language has. `tr`: the Turkish reference. docs: https://docs.filex.sh/PLUGIN-KIT#writing-a-language-pack",
   "plural_categories": {
     "ar": [
@@ -20082,6 +20082,14 @@
         "web/src/views/External.vue"
       ]
     },
+    "external.fields.jwtSecretEnvHint": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "{env} değişkeninden geliyor: filex onu ortamdan okur ve saklamaz. Değiştirmek için orada değiştirip filex'i yeniden başlatın.",
+      "where": [
+        "web/src/views/External.vue"
+      ]
+    },
     "external.fields.jwtSecretHint": {
       "in": "admin",
       "syntax": "vue-i18n",
@@ -39540,6 +39548,21 @@
       "tr": "filex bu adda bir dosyanın zaten olup olmadığını denetleyemedi; hiçbir şey oluşturulmadı. Yeniden deneyin.",
       "about": "A refusal or a failed job, said to the person who asked: the file manager, the admin panel, the desktop app, the command line and an AI agent all show this sentence as it is (the API answers it in `message` beside a stable code in `error`). One or two sentences: what happened and, where it applies, what to do. The key's last part is the code: read_only - the storage takes no writes; quota_exceeded - the owner's quota is full; name_taken - something already has the name; name_not_allowed - a name no door of filex lets a file be given (empty, holding / or \\ or NUL, . or .. or only dots and spaces); name_too_long - a name longer than the storage holds; snapshot_failed - the version copy of a file a write would replace could not be taken, so the write did not happen; exists_check_failed - the storage could not say whether a name is free, so nothing was created; storage_too_large - a file larger than the storage itself takes (its own limit, not the owner's quota: a smaller file, or another storage); locked - an app holds the file; reserved_name - the name is one filex keeps for itself; not_cancellable / finished - a queued job cannot be stopped / is over; timeout, out_of_memory, crashed, app_removed, action_removed, engine_missing, office_unconfigured - why an app's job failed (the _admin forms are shown to an administrator, who can fix it); not_applicable - an app's action does not fit the files the person selected (its rule names other kinds of file); the e2e request codes (kind_mismatch, not_requestable, path_missing, too_many_pending) - an encryption request that no longer fits the folder. The app doors (an app's action, screen or save): permission_denied, outside_root (a key limited to one folder), app_input_denied, app_folder_denied, app_save_denied, app_no_lookup, action_admin_only - who may not; action_unavailable, action_from_app, app_not_running, app_screen_missing, save_gone - what is not there; app_encrypted_read / app_encrypted_write - an encrypted folder the server has no key to; app_encrypted_file_read / app_encrypted_file_write - a single encrypted file (a .fxe) it has no key to; app_e2e_off, app_e2e_vault, app_e2e_not_encrypted - an app's interface editing a file of an encrypted folder, which the browser decrypts and encrypts again (an administrator turned that off; a vault, whose files an app is handed by the browser from the vault itself and never through these doors; a save that arrived unencrypted); app_save_changed - an app's save over a file that changed since the app opened it; app_save_option - the app asked to save in a way filex does not know (the words beside and copy are an option's own: keep them); app_save_beside_denied, app_save_conflict_denied - a save the office editor writes as a new file beside the document (in another format, or as a conflict copy because the document changed) by a person who may not create files there; app_save_beside_encrypted - the same in an encrypted folder, where a file is saved only in its own format; app_save_beside_bytes - the app named a format and sent something else; app_csv_delimiter, app_csv_encoding, app_csv_bom, app_csv_eol - an app's save of a .csv whose bytes are not what the app said about them (its delimiter, encoding, byte order mark, line ends), so nothing was written; app_csv_unreadable - its bytes are not text filex can read for the file; app_csv_unencodable - the file's encoding cannot hold a character of the save; app_csv_not_text - a spreadsheet package where CSV text belongs; csv_declaration - the app's description of its CSV could not be read; handler_off - an administrator turned the app off for a file type; not_granted - the app was not given a right at install; folder_not_offered, bad_folder - the result's folder; app_kind_unsaved, save_failed - a save; storage_unavailable - a storage that cannot be reached. The app store screen: store_screen_hidden, store_unknown, store_app_unknown; demo_store - a public demo; lock_none - an administrator's unlock found nothing locked. A request filex could not read (bad_json, bad_id, bad_body, bad_multipart, bad_path, bad_name, storage_required, unknown_storage, mixed_storages) or a server fault (internal_error, queue_unavailable, spool_unavailable) says so plainly; an app door's limits (too_many_paths, params_too_large, too_large, chunk_too_large, offset); the Default apps rules (rule_*, bad_file_kind, open_or_thumbnail, default_apps_*); an app's thumbnail limits (out_of_range); no_share_viewer - an administrator tried to let an app run on share links, and the app has no viewer that could."
     },
+    "server.error.external_no_secret_key": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bu sunucunun şifreleme anahtarı (FILEX_SECRET_KEY) yok, bu yüzden gizli anahtar saklanamaz. Bir anahtar tanımlayıp yeniden başlatın, sonra gizli anahtarı yeniden kaydedin.",
+      "about": "A refusal or a failed job, said to the person who asked: the file manager, the admin panel, the desktop app, the command line and an AI agent all show this sentence as it is (the API answers it in `message` beside a stable code in `error`). One or two sentences: what happened and, where it applies, what to do. The key's last part is the code: read_only - the storage takes no writes; quota_exceeded - the owner's quota is full; name_taken - something already has the name; name_not_allowed - a name no door of filex lets a file be given (empty, holding / or \\ or NUL, . or .. or only dots and spaces); name_too_long - a name longer than the storage holds; snapshot_failed - the version copy of a file a write would replace could not be taken, so the write did not happen; exists_check_failed - the storage could not say whether a name is free, so nothing was created; storage_too_large - a file larger than the storage itself takes (its own limit, not the owner's quota: a smaller file, or another storage); locked - an app holds the file; reserved_name - the name is one filex keeps for itself; not_cancellable / finished - a queued job cannot be stopped / is over; timeout, out_of_memory, crashed, app_removed, action_removed, engine_missing, office_unconfigured - why an app's job failed (the _admin forms are shown to an administrator, who can fix it); not_applicable - an app's action does not fit the files the person selected (its rule names other kinds of file); the e2e request codes (kind_mismatch, not_requestable, path_missing, too_many_pending) - an encryption request that no longer fits the folder. The app doors (an app's action, screen or save): permission_denied, outside_root (a key limited to one folder), app_input_denied, app_folder_denied, app_save_denied, app_no_lookup, action_admin_only - who may not; action_unavailable, action_from_app, app_not_running, app_screen_missing, save_gone - what is not there; app_encrypted_read / app_encrypted_write - an encrypted folder the server has no key to; app_encrypted_file_read / app_encrypted_file_write - a single encrypted file (a .fxe) it has no key to; app_e2e_off, app_e2e_vault, app_e2e_not_encrypted - an app's interface editing a file of an encrypted folder, which the browser decrypts and encrypts again (an administrator turned that off; a vault, whose files an app is handed by the browser from the vault itself and never through these doors; a save that arrived unencrypted); app_save_changed - an app's save over a file that changed since the app opened it; app_save_option - the app asked to save in a way filex does not know (the words beside and copy are an option's own: keep them); app_save_beside_denied, app_save_conflict_denied - a save the office editor writes as a new file beside the document (in another format, or as a conflict copy because the document changed) by a person who may not create files there; app_save_beside_encrypted - the same in an encrypted folder, where a file is saved only in its own format; app_save_beside_bytes - the app named a format and sent something else; app_csv_delimiter, app_csv_encoding, app_csv_bom, app_csv_eol - an app's save of a .csv whose bytes are not what the app said about them (its delimiter, encoding, byte order mark, line ends), so nothing was written; app_csv_unreadable - its bytes are not text filex can read for the file; app_csv_unencodable - the file's encoding cannot hold a character of the save; app_csv_not_text - a spreadsheet package where CSV text belongs; csv_declaration - the app's description of its CSV could not be read; handler_off - an administrator turned the app off for a file type; not_granted - the app was not given a right at install; folder_not_offered, bad_folder - the result's folder; app_kind_unsaved, save_failed - a save; storage_unavailable - a storage that cannot be reached. The app store screen: store_screen_hidden, store_unknown, store_app_unknown; demo_store - a public demo; lock_none - an administrator's unlock found nothing locked. A request filex could not read (bad_json, bad_id, bad_body, bad_multipart, bad_path, bad_name, storage_required, unknown_storage, mixed_storages) or a server fault (internal_error, queue_unavailable, spool_unavailable) says so plainly; an app door's limits (too_many_paths, params_too_large, too_large, chunk_too_large, offset); the Default apps rules (rule_*, bad_file_kind, open_or_thumbnail, default_apps_*); an app's thumbnail limits (out_of_range); no_share_viewer - an administrator tried to let an app run on share links, and the app has no viewer that could."
+    },
+    "server.error.external_secret_env_managed": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bu gizli anahtar {env} değişkeninden geliyor: filex onu ortamdan okur ve saklamaz. Değiştirmek için orada değiştirip filex'i yeniden başlatın.",
+      "about": "A refusal or a failed job, said to the person who asked: the file manager, the admin panel, the desktop app, the command line and an AI agent all show this sentence as it is (the API answers it in `message` beside a stable code in `error`). One or two sentences: what happened and, where it applies, what to do. The key's last part is the code: read_only - the storage takes no writes; quota_exceeded - the owner's quota is full; name_taken - something already has the name; name_not_allowed - a name no door of filex lets a file be given (empty, holding / or \\ or NUL, . or .. or only dots and spaces); name_too_long - a name longer than the storage holds; snapshot_failed - the version copy of a file a write would replace could not be taken, so the write did not happen; exists_check_failed - the storage could not say whether a name is free, so nothing was created; storage_too_large - a file larger than the storage itself takes (its own limit, not the owner's quota: a smaller file, or another storage); locked - an app holds the file; reserved_name - the name is one filex keeps for itself; not_cancellable / finished - a queued job cannot be stopped / is over; timeout, out_of_memory, crashed, app_removed, action_removed, engine_missing, office_unconfigured - why an app's job failed (the _admin forms are shown to an administrator, who can fix it); not_applicable - an app's action does not fit the files the person selected (its rule names other kinds of file); the e2e request codes (kind_mismatch, not_requestable, path_missing, too_many_pending) - an encryption request that no longer fits the folder. The app doors (an app's action, screen or save): permission_denied, outside_root (a key limited to one folder), app_input_denied, app_folder_denied, app_save_denied, app_no_lookup, action_admin_only - who may not; action_unavailable, action_from_app, app_not_running, app_screen_missing, save_gone - what is not there; app_encrypted_read / app_encrypted_write - an encrypted folder the server has no key to; app_encrypted_file_read / app_encrypted_file_write - a single encrypted file (a .fxe) it has no key to; app_e2e_off, app_e2e_vault, app_e2e_not_encrypted - an app's interface editing a file of an encrypted folder, which the browser decrypts and encrypts again (an administrator turned that off; a vault, whose files an app is handed by the browser from the vault itself and never through these doors; a save that arrived unencrypted); app_save_changed - an app's save over a file that changed since the app opened it; app_save_option - the app asked to save in a way filex does not know (the words beside and copy are an option's own: keep them); app_save_beside_denied, app_save_conflict_denied - a save the office editor writes as a new file beside the document (in another format, or as a conflict copy because the document changed) by a person who may not create files there; app_save_beside_encrypted - the same in an encrypted folder, where a file is saved only in its own format; app_save_beside_bytes - the app named a format and sent something else; app_csv_delimiter, app_csv_encoding, app_csv_bom, app_csv_eol - an app's save of a .csv whose bytes are not what the app said about them (its delimiter, encoding, byte order mark, line ends), so nothing was written; app_csv_unreadable - its bytes are not text filex can read for the file; app_csv_unencodable - the file's encoding cannot hold a character of the save; app_csv_not_text - a spreadsheet package where CSV text belongs; csv_declaration - the app's description of its CSV could not be read; handler_off - an administrator turned the app off for a file type; not_granted - the app was not given a right at install; folder_not_offered, bad_folder - the result's folder; app_kind_unsaved, save_failed - a save; storage_unavailable - a storage that cannot be reached. The app store screen: store_screen_hidden, store_unknown, store_app_unknown; demo_store - a public demo; lock_none - an administrator's unlock found nothing locked. A request filex could not read (bad_json, bad_id, bad_body, bad_multipart, bad_path, bad_name, storage_required, unknown_storage, mixed_storages) or a server fault (internal_error, queue_unavailable, spool_unavailable) says so plainly; an app door's limits (too_many_paths, params_too_large, too_large, chunk_too_large, offset); the Default apps rules (rule_*, bad_file_kind, open_or_thumbnail, default_apps_*); an app's thumbnail limits (out_of_range); no_share_viewer - an administrator tried to let an app run on share links, and the app has no viewer that could.",
+      "vars": {
+        "env": "the name of an environment variable, e.g. FILEX_ONLYOFFICE_JWT: keep it as it is"
+      }
+    },
     "server.error.extra_missing": {
       "in": "server",
       "syntax": "server",
@@ -45712,6 +45735,179 @@
       "syntax": "server",
       "tr": "Henüz eşitlenen klasör yok",
       "about": "The desktop app's folder sync: what the sync engine (the filex program the app runs) reports, shown under each synced folder in the app's Settings and, for a program, in `filex sync run --json`. Short status lines; a sentence ending without a full stop is a status, like the others under the folder. `{seconds}` is the interval of the safety-net check (30 in the app)."
+    },
+    "server.sync.ondemand.beside_storages": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Sunucuya gönderilmedi: burada yalnız depolama klasörleri olabilir ({name})",
+      "about": "The desktop app's folder sync: what the sync engine (the filex program the app runs) reports, shown under each synced folder in the app's Settings and, for a program, in `filex sync run --json`. Short status lines; a sentence ending without a full stop is a status, like the others under the folder. `{seconds}` is the interval of the safety-net check (30 in the app).",
+      "vars": {
+        "name": "the name of the file or folder on this computer"
+      }
+    },
+    "server.sync.ondemand.changed_on_server": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Açılırken sunucuda değişti; yeniden açın: {name}",
+      "about": "The desktop app's folder sync: what the sync engine (the filex program the app runs) reports, shown under each synced folder in the app's Settings and, for a program, in `filex sync run --json`. Short status lines; a sentence ending without a full stop is a status, like the others under the folder. `{seconds}` is the interval of the safety-net check (30 in the app).",
+      "vars": {
+        "name": "the name of the file or folder on this computer"
+      }
+    },
+    "server.sync.ondemand.conflict": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Hem burada hem sunucuda değişmişti: ikisi de tutuldu, sizinki {name} adıyla",
+      "about": "The desktop app's folder sync: what the sync engine (the filex program the app runs) reports, shown under each synced folder in the app's Settings and, for a program, in `filex sync run --json`. Short status lines; a sentence ending without a full stop is a status, like the others under the folder. `{seconds}` is the interval of the safety-net check (30 in the app).",
+      "vars": {
+        "name": "the name of the file or folder on this computer"
+      }
+    },
+    "server.sync.ondemand.connected": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Dosya Gezgini'nde gösteriliyor: dosyalar açıldıklarında indirilir",
+      "about": "The desktop app's folder sync: what the sync engine (the filex program the app runs) reports, shown under each synced folder in the app's Settings and, for a program, in `filex sync run --json`. Short status lines; a sentence ending without a full stop is a status, like the others under the folder. `{seconds}` is the interval of the safety-net check (30 in the app)."
+    },
+    "server.sync.ondemand.failed": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "{name} tamamlanamadı: {error}",
+      "about": "The desktop app's folder sync: what the sync engine (the filex program the app runs) reports, shown under each synced folder in the app's Settings and, for a program, in `filex sync run --json`. Short status lines; a sentence ending without a full stop is a status, like the others under the folder. `{seconds}` is the interval of the safety-net check (30 in the app).",
+      "vars": {
+        "error": "why, in the engine's own words (English)",
+        "name": "the name of the file or folder on this computer"
+      }
+    },
+    "server.sync.ondemand.fetched": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Burada açılan dosyalar indirildi",
+      "about": "The desktop app's folder sync: what the sync engine (the filex program the app runs) reports, shown under each synced folder in the app's Settings and, for a program, in `filex sync run --json`. Short status lines; a sentence ending without a full stop is a status, like the others under the folder. `{seconds}` is the interval of the safety-net check (30 in the app)."
+    },
+    "server.sync.ondemand.fetching": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bir programın açtığı dosya indiriliyor: {name}",
+      "about": "The desktop app's folder sync: what the sync engine (the filex program the app runs) reports, shown under each synced folder in the app's Settings and, for a program, in `filex sync run --json`. Short status lines; a sentence ending without a full stop is a status, like the others under the folder. `{seconds}` is the interval of the safety-net check (30 in the app).",
+      "vars": {
+        "name": "the name of the file on this computer that a program opened (the first one, when several download at once)"
+      }
+    },
+    "server.sync.ondemand.freed": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Burada yer açıldı, dosya sunucuda duruyor: {name}",
+      "about": "The desktop app's folder sync: what the sync engine (the filex program the app runs) reports, shown under each synced folder in the app's Settings and, for a program, in `filex sync run --json`. Short status lines; a sentence ending without a full stop is a status, like the others under the folder. `{seconds}` is the interval of the safety-net check (30 in the app).",
+      "vars": {
+        "name": "the name of the file or folder on this computer"
+      }
+    },
+    "server.sync.ondemand.kept": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bu cihazda tutuluyor: {name}",
+      "about": "The desktop app's folder sync: what the sync engine (the filex program the app runs) reports, shown under each synced folder in the app's Settings and, for a program, in `filex sync run --json`. Short status lines; a sentence ending without a full stop is a status, like the others under the folder. `{seconds}` is the interval of the safety-net check (30 in the app).",
+      "vars": {
+        "name": "the name of the file or folder on this computer"
+      }
+    },
+    "server.sync.ondemand.kept_edit": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Sunucuda silinmişti ama burada değişmişti; sizin sürümünüz geri gönderildi: {name}",
+      "about": "The desktop app's folder sync: what the sync engine (the filex program the app runs) reports, shown under each synced folder in the app's Settings and, for a program, in `filex sync run --json`. Short status lines; a sentence ending without a full stop is a status, like the others under the folder. `{seconds}` is the interval of the safety-net check (30 in the app).",
+      "vars": {
+        "name": "the name of the file or folder on this computer"
+      }
+    },
+    "server.sync.ondemand.kept_folder": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Sunucuda silinmişti ama burada yapılan değişiklikleri tutuyor; klasör yeniden oluşturuldu: {name}",
+      "about": "The desktop app's folder sync: what the sync engine (the filex program the app runs) reports, shown under each synced folder in the app's Settings and, for a program, in `filex sync run --json`. Short status lines; a sentence ending without a full stop is a status, like the others under the folder. `{seconds}` is the interval of the safety-net check (30 in the app).",
+      "vars": {
+        "name": "the name of the file or folder on this computer"
+      }
+    },
+    "server.sync.ondemand.name_skipped": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Burada gösterilmiyor: {name} ({error})",
+      "about": "The desktop app's folder sync: what the sync engine (the filex program the app runs) reports, shown under each synced folder in the app's Settings and, for a program, in `filex sync run --json`. Short status lines; a sentence ending without a full stop is a status, like the others under the folder. `{seconds}` is the interval of the safety-net check (30 in the app).",
+      "vars": {
+        "error": "why, in the engine's own words (English)",
+        "name": "the name of the file or folder on this computer"
+      }
+    },
+    "server.sync.ondemand.other_copy": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bu bilgisayardaki başka bir filex kopyası bu klasörü Dosya Gezgini'nde gösteriyor, bu kopya ona dokunmuyor",
+      "about": "The desktop app's folder sync: what the sync engine (the filex program the app runs) reports, shown under each synced folder in the app's Settings and, for a program, in `filex sync run --json`. Short status lines; a sentence ending without a full stop is a status, like the others under the folder. `{seconds}` is the interval of the safety-net check (30 in the app)."
+    },
+    "server.sync.ondemand.removed_here": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Sunucuda silindiği için burada da kaldırıldı: {name}",
+      "about": "The desktop app's folder sync: what the sync engine (the filex program the app runs) reports, shown under each synced folder in the app's Settings and, for a program, in `filex sync run --json`. Short status lines; a sentence ending without a full stop is a status, like the others under the folder. `{seconds}` is the interval of the safety-net check (30 in the app).",
+      "vars": {
+        "name": "the name of the file or folder on this computer"
+      }
+    },
+    "server.sync.ondemand.server_done": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Sunucuda da yapıldı: {name}",
+      "about": "The desktop app's folder sync: what the sync engine (the filex program the app runs) reports, shown under each synced folder in the app's Settings and, for a program, in `filex sync run --json`. Short status lines; a sentence ending without a full stop is a status, like the others under the folder. `{seconds}` is the interval of the safety-net check (30 in the app).",
+      "vars": {
+        "name": "the name of the file or folder on this computer"
+      }
+    },
+    "server.sync.ondemand.server_refused": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Sunucu burada yapılan bir değişikliği kabul etmedi; klasör yeniden sunucudaki hâliyle gösteriliyor: {error}",
+      "about": "The desktop app's folder sync: what the sync engine (the filex program the app runs) reports, shown under each synced folder in the app's Settings and, for a program, in `filex sync run --json`. Short status lines; a sentence ending without a full stop is a status, like the others under the folder. `{seconds}` is the interval of the safety-net check (30 in the app).",
+      "vars": {
+        "error": "why, in the engine's own words (English)"
+      }
+    },
+    "server.sync.ondemand.server_retry": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Burada yapılan bir değişiklik sunucuya henüz ulaşmadı, yeniden denenecek: {error}",
+      "about": "The desktop app's folder sync: what the sync engine (the filex program the app runs) reports, shown under each synced folder in the app's Settings and, for a program, in `filex sync run --json`. Short status lines; a sentence ending without a full stop is a status, like the others under the folder. `{seconds}` is the interval of the safety-net check (30 in the app).",
+      "vars": {
+        "error": "why, in the engine's own words (English)"
+      }
+    },
+    "server.sync.ondemand.storage_adopted": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "{name} klasörü artık depolamanın tamamını gösteriyor",
+      "about": "The desktop app's folder sync: what the sync engine (the filex program the app runs) reports, shown under each synced folder in the app's Settings and, for a program, in `filex sync run --json`. Short status lines; a sentence ending without a full stop is a status, like the others under the folder. `{seconds}` is the interval of the safety-net check (30 in the app).",
+      "vars": {
+        "name": "the name of the file or folder on this computer"
+      }
+    },
+    "server.sync.ondemand.unavailable": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "İsteğe bağlı dosyalar kullanılamıyor: {error}",
+      "about": "The desktop app's folder sync: what the sync engine (the filex program the app runs) reports, shown under each synced folder in the app's Settings and, for a program, in `filex sync run --json`. Short status lines; a sentence ending without a full stop is a status, like the others under the folder. `{seconds}` is the interval of the safety-net check (30 in the app).",
+      "vars": {
+        "error": "why, in the engine's own words (English)"
+      }
+    },
+    "server.sync.ondemand.uploaded": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Sunucuya gönderildi: {name}",
+      "about": "The desktop app's folder sync: what the sync engine (the filex program the app runs) reports, shown under each synced folder in the app's Settings and, for a program, in `filex sync run --json`. Short status lines; a sentence ending without a full stop is a status, like the others under the folder. `{seconds}` is the interval of the safety-net check (30 in the app).",
+      "vars": {
+        "name": "the name of the file or folder on this computer"
+      }
     },
     "server.sync.pairs_busy": {
       "in": "server",
