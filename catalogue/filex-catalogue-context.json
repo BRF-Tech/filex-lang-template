@@ -1,5 +1,5 @@
 {
-  "filex": "0.68.0",
+  "filex": "0.68.1",
   "about": "Every key filex has - the interface and the text the server writes. `in`: explorer (plain {name} placeholders, @ | literal) · admin (vue-i18n: write {'@'} for @) · both (no @, | or {'…'} at all) · server (emails, public pages, notifications: {name} only, and exactly the placeholders of the English). `plural`: the key takes plural forms - explorer/server: extra keys <key>_zero|_one|_two|_few|_many for the categories your language has (the plain key is `other`); admin: `|`-separated forms, one per category, in CLDR order. `plural_categories`: which categories a language has. `tr`: the Turkish reference. docs: https://docs.filex.sh/PLUGIN-KIT#writing-a-language-pack",
   "plural_categories": {
     "ar": [
@@ -695,6 +695,14 @@
         "packages/core/src/modals/PermissionsModal.vue"
       ]
     },
+    "access.ui.drop_revoke_hint": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Bağlantıyı iptal etmek onu hemen durdurur. Daha önce gelen dosyalar bu klasörde kalır.",
+      "where": [
+        "packages/core/src/modals/PermissionsModal.vue"
+      ]
+    },
     "access.ui.emails_comma_separated": {
       "in": "explorer",
       "syntax": "plain",
@@ -841,6 +849,14 @@
         "packages/core/src/modals/PermissionsModal.vue"
       ]
     },
+    "access.ui.link_switch_hint": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Kapatmak bağlantıyı hemen iptal eder. Açmak yeni bir bağlantı oluşturur.",
+      "where": [
+        "packages/core/src/modals/PermissionsModal.vue"
+      ]
+    },
     "access.ui.loading": {
       "in": "explorer",
       "syntax": "plain",
@@ -917,6 +933,14 @@
       "in": "explorer",
       "syntax": "plain",
       "tr": "Erişimi olanlar",
+      "where": [
+        "packages/core/src/modals/PermissionsModal.vue"
+      ]
+    },
+    "access.ui.pin_once_hint": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Bu pencere PIN'i yalnızca bir kez gösterir. Şimdi kaydedin.",
       "where": [
         "packages/core/src/modals/PermissionsModal.vue"
       ]
