@@ -1,5 +1,5 @@
 {
-  "filex": "0.68.1",
+  "filex": "0.68.2",
   "about": "Every key filex has - the interface and the text the server writes. `in`: explorer (plain {name} placeholders, @ | literal) · admin (vue-i18n: write {'@'} for @) · both (no @, | or {'…'} at all) · server (emails, public pages, notifications: {name} only, and exactly the placeholders of the English). `plural`: the key takes plural forms - explorer/server: extra keys <key>_zero|_one|_two|_few|_many for the categories your language has (the plain key is `other`); admin: `|`-separated forms, one per category, in CLDR order. `plural_categories`: which categories a language has. `tr`: the Turkish reference. docs: https://docs.filex.sh/PLUGIN-KIT#writing-a-language-pack",
   "plural_categories": {
     "ar": [
@@ -14006,7 +14006,7 @@
       "syntax": "plain",
       "tr": "Üst klasörle bilgisayarda tutuluyor",
       "where": [
-        "packages/core/src/FileExplorer.vue"
+        "packages/core/src/lib/keepMenu.ts"
       ]
     },
     "ctx.keep_local": {
@@ -14014,7 +14014,7 @@
       "syntax": "plain",
       "tr": "Bilgisayarda tut",
       "where": [
-        "packages/core/src/FileExplorer.vue"
+        "packages/core/src/lib/keepMenu.ts"
       ]
     },
     "ctx.keep_online": {
@@ -14022,7 +14022,7 @@
       "syntax": "plain",
       "tr": "Yalnızca çevrimiçi tut",
       "where": [
-        "packages/core/src/FileExplorer.vue"
+        "packages/core/src/lib/keepMenu.ts"
       ]
     },
     "ctx.keep_reveal": {
@@ -14030,7 +14030,7 @@
       "syntax": "plain",
       "tr": "Yerel klasörü aç",
       "where": [
-        "packages/core/src/FileExplorer.vue"
+        "packages/core/src/lib/keepMenu.ts"
       ]
     },
     "ctx.move": {
@@ -14175,6 +14175,14 @@
       "tr": "Erişim…",
       "where": [
         "packages/core/src/lib/storageRoot.ts"
+      ]
+    },
+    "ctx.sync_to": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Bu klasörü eşitle…",
+      "where": [
+        "packages/core/src/lib/keepMenu.ts"
       ]
     },
     "ctx.tags_menu": {
@@ -46311,7 +46319,7 @@
     "server.sync.window.outside": {
       "in": "server",
       "syntax": "server",
-      "tr": "{window} eşitleme saatlerinin dışında; hiçbir şey yapılmadı",
+      "tr": "{window} eşitleme saatlerinin dışında; daha önce eşitlenen klasörler saatleri bekliyor",
       "about": "The desktop app's folder sync: what the sync engine (the filex program the app runs) reports, shown under each synced folder in the app's Settings and, for a program, in `filex sync run --json`. Short status lines; a sentence ending without a full stop is a status, like the others under the folder. `{seconds}` is the interval of the safety-net check (30 in the app).",
       "vars": {
         "window": "the hours syncing is allowed in, local time, e.g. 22:00-07:00"
