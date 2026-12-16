@@ -1,5 +1,5 @@
 {
-  "filex": "0.68.2",
+  "filex": "0.69.0",
   "about": "Every key filex has - the interface and the text the server writes. `in`: explorer (plain {name} placeholders, @ | literal) · admin (vue-i18n: write {'@'} for @) · both (no @, | or {'…'} at all) · server (emails, public pages, notifications: {name} only, and exactly the placeholders of the English). `plural`: the key takes plural forms - explorer/server: extra keys <key>_zero|_one|_two|_few|_many for the categories your language has (the plain key is `other`); admin: `|`-separated forms, one per category, in CLDR order. `plural_categories`: which categories a language has. `tr`: the Turkish reference. docs: https://docs.filex.sh/PLUGIN-KIT#writing-a-language-pack",
   "plural_categories": {
     "ar": [
@@ -10092,6 +10092,14 @@
         "packages/core/src/composables/useCaptcha.ts"
       ]
     },
+    "cmd.operations": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "İşlemler",
+      "where": [
+        "packages/core/src/components/CommandPalette.vue"
+      ]
+    },
     "cmd.split_toggle": {
       "in": "explorer",
       "syntax": "plain",
@@ -10358,6 +10366,7 @@
         "web/src/components/ResetPasswordModal.vue",
         "web/src/components/RoleEditor.vue",
         "web/src/components/StorageAccess.vue",
+        "web/src/components/StoragePublicAccess.vue",
         "web/src/components/TenantSelfService.vue",
         "web/src/components/encryption/EncryptionRequestsPanel.vue",
         "web/src/components/plugins/AppEraseDialog.vue",
@@ -15286,6 +15295,79 @@
       "where": [
         "packages/core/src/modals/DestinationPickerModal.vue"
       ]
+    },
+    "doctor.busy": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Tanılama zaten çalışıyor (başka bir sekmede ya da başka bir yönetici tarafından). O çalışma bitince yeniden deneyin."
+    },
+    "doctor.check": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Kontrol",
+      "where": [
+        "web/src/views/Doctor.vue"
+      ]
+    },
+    "doctor.error": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Hata"
+    },
+    "doctor.failed": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Tanılama çalıştırılamadı"
+    },
+    "doctor.hint": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Her etkin ve yazılabilir depoya küçük bir test nesnesi yazar, okur ve siler. Ücret doğabilir.",
+      "where": [
+        "web/src/views/Doctor.vue"
+      ]
+    },
+    "doctor.offline": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Güncelleme kontrolünü atla",
+      "where": [
+        "web/src/views/Doctor.vue"
+      ]
+    },
+    "doctor.ok": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Başarılı"
+    },
+    "doctor.run": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Kontrolleri çalıştır",
+      "where": [
+        "web/src/views/Doctor.vue"
+      ]
+    },
+    "doctor.status": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Durum",
+      "where": [
+        "web/src/views/Doctor.vue"
+      ]
+    },
+    "doctor.title": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Sistem tanılama",
+      "where": [
+        "web/src/views/Doctor.vue"
+      ]
+    },
+    "doctor.warning": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Uyarı"
     },
     "draft.badge": {
       "in": "explorer",
@@ -25594,6 +25676,15 @@
         "web/src/router/index.ts"
       ]
     },
+    "nav.doctor": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Sistem tanılama",
+      "where": [
+        "web/src/lib/adminNav.ts",
+        "web/src/router/index.ts"
+      ]
+    },
     "nav.duplicates": {
       "in": "admin",
       "syntax": "vue-i18n",
@@ -25748,6 +25839,14 @@
       "in": "admin",
       "syntax": "vue-i18n",
       "tr": "Sunucunun durumu bir bakışta",
+      "where": [
+        "web/src/lib/adminNav.ts"
+      ]
+    },
+    "nav.hint.doctor": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Sunucu ve depoların durumunu kontrol et",
       "where": [
         "web/src/lib/adminNav.ts"
       ]
@@ -28346,6 +28445,11 @@
       "syntax": "plain",
       "tr": "Silme"
     },
+    "opc.kind.drag-out": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Dışarı sürükleme"
+    },
     "opc.kind.move": {
       "in": "explorer",
       "syntax": "plain",
@@ -28375,6 +28479,11 @@
       "syntax": "plain",
       "tr": "Geri getirme"
     },
+    "opc.kind.sync": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Eşitleme"
+    },
     "opc.kind.thumbs": {
       "in": "explorer",
       "syntax": "plain",
@@ -28396,6 +28505,22 @@
       "tr": "Aç",
       "where": [
         "packages/core/src/components/OperationsCenter.vue"
+      ]
+    },
+    "opc.pause": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Duraklat",
+      "where": [
+        "packages/core/src/components/OperationsCenter.vue"
+      ]
+    },
+    "opc.pause_failed": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "İş duraklatılamadı.",
+      "where": [
+        "packages/core/src/FileExplorer.vue"
       ]
     },
     "opc.percent": {
@@ -28423,12 +28548,36 @@
         "packages/core/src/components/OperationsCenter.vue"
       ]
     },
+    "opc.resume": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Sürdür",
+      "where": [
+        "packages/core/src/components/OperationsCenter.vue"
+      ]
+    },
+    "opc.resume_failed": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "İş sürdürülemedi.",
+      "where": [
+        "packages/core/src/FileExplorer.vue"
+      ]
+    },
     "opc.retry": {
       "in": "explorer",
       "syntax": "plain",
       "tr": "Yeniden dene",
       "where": [
         "packages/core/src/components/OperationsCenter.vue"
+      ]
+    },
+    "opc.retry_failed": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "İş yeniden başlatılamadı.",
+      "where": [
+        "packages/core/src/FileExplorer.vue"
       ]
     },
     "opc.stalled": {
@@ -28464,6 +28613,16 @@
       "where": [
         "packages/core/src/components/OperationsCenter.vue"
       ]
+    },
+    "opc.status.paused": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Duraklatıldı"
+    },
+    "opc.status.pausing": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Duraklatılıyor…"
     },
     "opc.status.running": {
       "in": "explorer",
@@ -28839,6 +28998,7 @@
       "syntax": "plain",
       "tr": "Aramayı kaydet",
       "where": [
+        "packages/core/src/components/AdvancedSearch.vue",
         "packages/core/src/components/CommandPalette.vue"
       ]
     },
@@ -28847,7 +29007,9 @@
       "syntax": "plain",
       "tr": "Kayıtlı aramalar",
       "where": [
-        "packages/core/src/components/CommandPalette.vue"
+        "packages/core/src/components/CommandPalette.vue",
+        "packages/core/src/components/SideNav.vue",
+        "packages/core/src/lib/listing.ts"
       ]
     },
     "palette.saved.delete": {
@@ -28856,6 +29018,71 @@
       "tr": "Kayıtlı aramayı sil",
       "where": [
         "packages/core/src/components/CommandPalette.vue"
+      ]
+    },
+    "palette.saved.failed": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Kayıtlı aramalar eşitlenemedi",
+      "where": [
+        "packages/core/src/FileExplorer.vue",
+        "packages/core/src/composables/useSavedSearches.ts"
+      ]
+    },
+    "palette.saved.import": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Bu tarayıcıda kayıtlı aramaları bu hesaba aktar",
+      "where": [
+        "packages/core/src/components/CommandPalette.vue"
+      ]
+    },
+    "palette.saved.import_decline": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Hayır, bu tarayıcıda kalsınlar",
+      "where": [
+        "packages/core/src/components/CommandPalette.vue"
+      ]
+    },
+    "palette.saved.import_to": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Bu tarayıcıda kayıtlı aramaları {account} hesabına aktar",
+      "where": [
+        "packages/core/src/components/CommandPalette.vue"
+      ]
+    },
+    "palette.saved.invalid": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Bu arama kaydedilemiyor.",
+      "where": [
+        "packages/core/src/composables/useSavedSearches.ts"
+      ]
+    },
+    "palette.saved.limit": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Bu hesap tutabileceği kadar kayıtlı arama tutuyor. Yenisini kaydetmek için birini silin.",
+      "where": [
+        "packages/core/src/composables/useSavedSearches.ts"
+      ]
+    },
+    "palette.saved.missing": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Bu kayıtlı arama bulunamadı. Silinmiş olabilir.",
+      "where": [
+        "packages/core/src/FileExplorer.vue"
+      ]
+    },
+    "palette.saved.name": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Arama adı",
+      "where": [
+        "packages/core/src/components/AdvancedSearch.vue"
       ]
     },
     "palette.searching": {
@@ -33730,6 +33957,11 @@
       "syntax": "vue-i18n",
       "tr": "İçerik indeksleme"
     },
+    "queue.type.content_ocr": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Metin tanıma (OCR)"
+    },
     "queue.type.copy": {
       "in": "admin",
       "syntax": "vue-i18n",
@@ -35078,6 +35310,38 @@
         "web/src/components/SearchSettingsCard.vue"
       ]
     },
+    "search.settings.pdfOCR.desc": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Mevcut taramaları dahil etmek için içerik indeksini yeniden oluşturun.",
+      "where": [
+        "web/src/components/SearchSettingsCard.vue"
+      ]
+    },
+    "search.settings.pdfOCR.disabled": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "İçerik araması veya OCR kapalı.",
+      "where": [
+        "web/src/components/SearchSettingsCard.vue"
+      ]
+    },
+    "search.settings.pdfOCR.label": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Taranmış PDF’leri OCR ile oku",
+      "where": [
+        "web/src/components/SearchSettingsCard.vue"
+      ]
+    },
+    "search.settings.pdfOCR.missing": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "OCR için pdftoppm ve Tesseract gerekir.",
+      "where": [
+        "web/src/components/SearchSettingsCard.vue"
+      ]
+    },
     "search.settings.savedNextStart": {
       "in": "admin",
       "syntax": "vue-i18n",
@@ -36009,6 +36273,12 @@
       "tr": "Bot koruması",
       "about": "Audit log: the kind of thing an action changed, a short noun with a capital letter (User, Storage, Share), used as {resource} in server.audit.phrase (“User: deleted”) and as the thing's kind where server.audit.target.* has no word of its own. A word ending in “(AI)” is the same thing changed by an AI agent."
     },
+    "server.audit.resource.doctor": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Sistem tanılama",
+      "about": "Audit log: the kind of thing an action changed, a short noun with a capital letter (User, Storage, Share), used as {resource} in server.audit.phrase (“User: deleted”) and as the thing's kind where server.audit.target.* has no word of its own. A word ending in “(AI)” is the same thing changed by an AI agent."
+    },
     "server.audit.resource.duplicates": {
       "in": "server",
       "syntax": "server",
@@ -36421,6 +36691,12 @@
       "in": "server",
       "syntax": "server",
       "tr": "Yorum",
+      "about": "Audit log: the kind of thing a row is about, a short noun with a capital letter (User, File), used as {kind} in server.audit.target_named (“User “ada@example.com””) and server.audit.target_numbered (“Share #12”)."
+    },
+    "server.audit.target.doctor": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Sistem tanılama",
       "about": "Audit log: the kind of thing a row is about, a short noun with a capital letter (User, File), used as {kind} in server.audit.target_named (“User “ada@example.com””) and server.audit.target_numbered (“Share #12”)."
     },
     "server.audit.target.e2e_policy": {
@@ -37174,6 +37450,12 @@
       "syntax": "server",
       "tr": "önceki sürüme döndürüldü",
       "about": "Audit log: what was done to the thing, a short lower-case past participle or noun phrase (deleted, password reset), used as {verb} in server.audit.phrase (“User: deleted”)."
+    },
+    "server.audit.verb.run": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "çalıştırıldı",
+      "about": "Audit log: what was done to the thing, a short lower-case past participle or noun phrase (deleted, password reset), used as {verb} in server.audit.phrase (“User: deleted”). An audit row: an administrator ran the checks on the Diagnostics page. The past participle, not a command to run: \"Diagnostics: run\"."
     },
     "server.audit.verb.settings_update": {
       "in": "server",
@@ -38446,6 +38728,144 @@
         "count": "a number",
         "name": "a file or folder name, as it is on disk"
       }
+    },
+    "server.doctor.app_error": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Uygulama hata kaydetti",
+      "about": "Short results shown in the Diagnostics page of the admin panel and by the filex doctor command. A check can name a setting, app or storage separately. Staging is the temporary space for uploads. The feed is the source of release updates."
+    },
+    "server.doctor.apps_ok": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Kayıtlı uygulama hatası yok",
+      "about": "Short results shown in the Diagnostics page of the admin panel and by the filex doctor command. A check can name a setting, app or storage separately. Staging is the temporary space for uploads. The feed is the source of release updates."
+    },
+    "server.doctor.config_error": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Yapılandırma yüklenemedi",
+      "about": "Short results shown in the Diagnostics page of the admin panel and by the filex doctor command. A check can name a setting, app or storage separately. Staging is the temporary space for uploads. The feed is the source of release updates."
+    },
+    "server.doctor.database_error": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Veritabanı okunamadı",
+      "about": "Short results shown in the Diagnostics page of the admin panel and by the filex doctor command. A check can name a setting, app or storage separately. Staging is the temporary space for uploads. The feed is the source of release updates."
+    },
+    "server.doctor.database_missing": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Veritabanı dosyası yok",
+      "about": "Short results shown in the Diagnostics page of the admin panel and by the filex doctor command. A check can name a setting, app or storage separately. Staging is the temporary space for uploads. The feed is the source of release updates."
+    },
+    "server.doctor.feed_dev": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Geliştirme sürümü: güncelleme kontrolü atlandı",
+      "about": "Short results shown in the Diagnostics page of the admin panel and by the filex doctor command. A check can name a setting, app or storage separately. Staging is the temporary space for uploads. The feed is the source of release updates."
+    },
+    "server.doctor.feed_error": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Sürüm akışı kontrol edilemedi",
+      "about": "Short results shown in the Diagnostics page of the admin panel and by the filex doctor command. A check can name a setting, app or storage separately. Staging is the temporary space for uploads. The feed is the source of release updates."
+    },
+    "server.doctor.feed_new": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Yeni sürüm var",
+      "about": "Short results shown in the Diagnostics page of the admin panel and by the filex doctor command. A check can name a setting, app or storage separately. Staging is the temporary space for uploads. The feed is the source of release updates."
+    },
+    "server.doctor.feed_ok": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Daha yeni sürüm yok",
+      "about": "Short results shown in the Diagnostics page of the admin panel and by the filex doctor command. A check can name a setting, app or storage separately. Staging is the temporary space for uploads. The feed is the source of release updates."
+    },
+    "server.doctor.feed_skipped": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Güncelleme kontrolü kapalı veya çevrimdışı",
+      "about": "Short results shown in the Diagnostics page of the admin panel and by the filex doctor command. A check can name a setting, app or storage separately. Staging is the temporary space for uploads. The feed is the source of release updates."
+    },
+    "server.doctor.migrations_ok": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Veritabanı şeması güncel",
+      "about": "Short results shown in the Diagnostics page of the admin panel and by the filex doctor command. A check can name a setting, app or storage separately. Staging is the temporary space for uploads. The feed is the source of release updates."
+    },
+    "server.doctor.migrations_pending": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bekleyen veritabanı güncellemeleri var",
+      "about": "Short results shown in the Diagnostics page of the admin panel and by the filex doctor command. A check can name a setting, app or storage separately. Staging is the temporary space for uploads. The feed is the source of release updates."
+    },
+    "server.doctor.settings_drift": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Kayıtlı ayar, yapılandırmadaki değerden öncelikli",
+      "about": "Short results shown in the Diagnostics page of the admin panel and by the filex doctor command. A check can name a setting, app or storage separately. Staging is the temporary space for uploads. The feed is the source of release updates."
+    },
+    "server.doctor.settings_ok": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Çakışan ayar yok",
+      "about": "Short results shown in the Diagnostics page of the admin panel and by the filex doctor command. A check can name a setting, app or storage separately. Staging is the temporary space for uploads. The feed is the source of release updates."
+    },
+    "server.doctor.staging_error": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Geçici alan ölçülemedi veya disk dolu",
+      "about": "Short results shown in the Diagnostics page of the admin panel and by the filex doctor command. A check can name a setting, app or storage separately. Staging is the temporary space for uploads. The feed is the source of release updates."
+    },
+    "server.doctor.staging_low": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Geçici alanda 100 MiB’dan az yer kaldı",
+      "about": "Short results shown in the Diagnostics page of the admin panel and by the filex doctor command. A check can name a setting, app or storage separately. Staging is the temporary space for uploads. The feed is the source of release updates."
+    },
+    "server.doctor.staging_ok": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Geçici alanda yer var",
+      "about": "Short results shown in the Diagnostics page of the admin panel and by the filex doctor command. A check can name a setting, app or storage separately. Staging is the temporary space for uploads. The feed is the source of release updates."
+    },
+    "server.doctor.storage_cleanup": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Test nesnesi silinemedi",
+      "about": "Short results shown in the Diagnostics page of the admin panel and by the filex doctor command. A check can name a setting, app or storage separately. Staging is the temporary space for uploads. The feed is the source of release updates."
+    },
+    "server.doctor.storage_error": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Depoya yazma veya depodan okuma başarısız",
+      "about": "Short results shown in the Diagnostics page of the admin panel and by the filex doctor command. A check can name a setting, app or storage separately. Staging is the temporary space for uploads. The feed is the source of release updates."
+    },
+    "server.doctor.storage_ok": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Depoya yazma, okuma ve silme başarılı",
+      "about": "Short results shown in the Diagnostics page of the admin panel and by the filex doctor command. A check can name a setting, app or storage separately. Staging is the temporary space for uploads. The feed is the source of release updates."
+    },
+    "server.doctor.storage_plugin": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bu eklenti deposunu çalışan sunucuda kontrol edin",
+      "about": "Short results shown in the Diagnostics page of the admin panel and by the filex doctor command. A check can name a setting, app or storage separately. Staging is the temporary space for uploads. The feed is the source of release updates."
+    },
+    "server.doctor.storage_readonly": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Salt okunur depo atlandı",
+      "about": "Short results shown in the Diagnostics page of the admin panel and by the filex doctor command. A check can name a setting, app or storage separately. Staging is the temporary space for uploads. The feed is the source of release updates."
+    },
+    "server.doctor.storage_skipped": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Denetlenmedi: denetimin süresi doldu",
+      "about": "Short results shown in the Diagnostics page of the admin panel and by the filex doctor command. A check can name a setting, app or storage separately. Staging is the temporary space for uploads. The feed is the source of release updates."
     },
     "server.drop.note_from": {
       "in": "server",
@@ -40006,6 +40426,18 @@
       "tr": "Bu sunucuda depolama eklentileri kapalı (FILEX_PLUGINS_DISABLED).",
       "about": "A refusal or a failed job, said to the person who asked: the file manager, the admin panel, the desktop app, the command line and an AI agent all show this sentence as it is (the API answers it in `message` beside a stable code in `error`). One or two sentences: what happened and, where it applies, what to do. The key's last part is the code: read_only - the storage takes no writes; quota_exceeded - the owner's quota is full; name_taken - something already has the name; name_not_allowed - a name no door of filex lets a file be given (empty, holding / or \\ or NUL, . or .. or only dots and spaces); name_too_long - a name longer than the storage holds; snapshot_failed - the version copy of a file a write would replace could not be taken, so the write did not happen; exists_check_failed - the storage could not say whether a name is free, so nothing was created; storage_too_large - a file larger than the storage itself takes (its own limit, not the owner's quota: a smaller file, or another storage); locked - an app holds the file; reserved_name - the name is one filex keeps for itself; not_cancellable / finished - a queued job cannot be stopped / is over; timeout, out_of_memory, crashed, app_removed, action_removed, engine_missing, office_unconfigured - why an app's job failed (the _admin forms are shown to an administrator, who can fix it); not_applicable - an app's action does not fit the files the person selected (its rule names other kinds of file); the e2e request codes (kind_mismatch, not_requestable, path_missing, too_many_pending) - an encryption request that no longer fits the folder. The app doors (an app's action, screen or save): permission_denied, outside_root (a key limited to one folder), app_input_denied, app_folder_denied, app_save_denied, app_no_lookup, action_admin_only - who may not; action_unavailable, action_from_app, app_not_running, app_screen_missing, save_gone - what is not there; app_encrypted_read / app_encrypted_write - an encrypted folder the server has no key to; app_encrypted_file_read / app_encrypted_file_write - a single encrypted file (a .fxe) it has no key to; app_e2e_off, app_e2e_vault, app_e2e_not_encrypted - an app's interface editing a file of an encrypted folder, which the browser decrypts and encrypts again (an administrator turned that off; a vault, whose files an app is handed by the browser from the vault itself and never through these doors; a save that arrived unencrypted); app_save_changed - an app's save over a file that changed since the app opened it; app_save_option - the app asked to save in a way filex does not know (the words beside and copy are an option's own: keep them); app_save_beside_denied, app_save_conflict_denied - a save the office editor writes as a new file beside the document (in another format, or as a conflict copy because the document changed) by a person who may not create files there; app_save_beside_encrypted - the same in an encrypted folder, where a file is saved only in its own format; app_save_beside_bytes - the app named a format and sent something else; app_csv_delimiter, app_csv_encoding, app_csv_bom, app_csv_eol - an app's save of a .csv whose bytes are not what the app said about them (its delimiter, encoding, byte order mark, line ends), so nothing was written; app_csv_unreadable - its bytes are not text filex can read for the file; app_csv_unencodable - the file's encoding cannot hold a character of the save; app_csv_not_text - a spreadsheet package where CSV text belongs; csv_declaration - the app's description of its CSV could not be read; handler_off - an administrator turned the app off for a file type; not_granted - the app was not given a right at install; folder_not_offered, bad_folder - the result's folder; app_kind_unsaved, save_failed - a save; storage_unavailable - a storage that cannot be reached. The app store screen: store_screen_hidden, store_unknown, store_app_unknown; demo_store - a public demo; lock_none - an administrator's unlock found nothing locked. A request filex could not read (bad_json, bad_id, bad_body, bad_multipart, bad_path, bad_name, storage_required, unknown_storage, mixed_storages) or a server fault (internal_error, queue_unavailable, spool_unavailable) says so plainly; an app door's limits (too_many_paths, params_too_large, too_large, chunk_too_large, offset); the Default apps rules (rule_*, bad_file_kind, open_or_thumbnail, default_apps_*); an app's thumbnail limits (out_of_range); no_share_viewer - an administrator tried to let an app run on share links, and the app has no viewer that could."
     },
+    "server.error.public_access_shared": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Bu depo başka bir kiracıyla paylaşılıyor; onu herkese açık ya da özel yapmayı yalnız platform işletmecisi yapabilir.",
+      "about": "A refusal or a failed job, said to the person who asked: the file manager, the admin panel, the desktop app, the command line and an AI agent all show this sentence as it is (the API answers it in `message` beside a stable code in `error`). One or two sentences: what happened and, where it applies, what to do. The key's last part is the code: read_only - the storage takes no writes; quota_exceeded - the owner's quota is full; name_taken - something already has the name; name_not_allowed - a name no door of filex lets a file be given (empty, holding / or \\ or NUL, . or .. or only dots and spaces); name_too_long - a name longer than the storage holds; snapshot_failed - the version copy of a file a write would replace could not be taken, so the write did not happen; exists_check_failed - the storage could not say whether a name is free, so nothing was created; storage_too_large - a file larger than the storage itself takes (its own limit, not the owner's quota: a smaller file, or another storage); locked - an app holds the file; reserved_name - the name is one filex keeps for itself; not_cancellable / finished - a queued job cannot be stopped / is over; timeout, out_of_memory, crashed, app_removed, action_removed, engine_missing, office_unconfigured - why an app's job failed (the _admin forms are shown to an administrator, who can fix it); not_applicable - an app's action does not fit the files the person selected (its rule names other kinds of file); the e2e request codes (kind_mismatch, not_requestable, path_missing, too_many_pending) - an encryption request that no longer fits the folder. The app doors (an app's action, screen or save): permission_denied, outside_root (a key limited to one folder), app_input_denied, app_folder_denied, app_save_denied, app_no_lookup, action_admin_only - who may not; action_unavailable, action_from_app, app_not_running, app_screen_missing, save_gone - what is not there; app_encrypted_read / app_encrypted_write - an encrypted folder the server has no key to; app_encrypted_file_read / app_encrypted_file_write - a single encrypted file (a .fxe) it has no key to; app_e2e_off, app_e2e_vault, app_e2e_not_encrypted - an app's interface editing a file of an encrypted folder, which the browser decrypts and encrypts again (an administrator turned that off; a vault, whose files an app is handed by the browser from the vault itself and never through these doors; a save that arrived unencrypted); app_save_changed - an app's save over a file that changed since the app opened it; app_save_option - the app asked to save in a way filex does not know (the words beside and copy are an option's own: keep them); app_save_beside_denied, app_save_conflict_denied - a save the office editor writes as a new file beside the document (in another format, or as a conflict copy because the document changed) by a person who may not create files there; app_save_beside_encrypted - the same in an encrypted folder, where a file is saved only in its own format; app_save_beside_bytes - the app named a format and sent something else; app_csv_delimiter, app_csv_encoding, app_csv_bom, app_csv_eol - an app's save of a .csv whose bytes are not what the app said about them (its delimiter, encoding, byte order mark, line ends), so nothing was written; app_csv_unreadable - its bytes are not text filex can read for the file; app_csv_unencodable - the file's encoding cannot hold a character of the save; app_csv_not_text - a spreadsheet package where CSV text belongs; csv_declaration - the app's description of its CSV could not be read; handler_off - an administrator turned the app off for a file type; not_granted - the app was not given a right at install; folder_not_offered, bad_folder - the result's folder; app_kind_unsaved, save_failed - a save; storage_unavailable - a storage that cannot be reached. The app store screen: store_screen_hidden, store_unknown, store_app_unknown; demo_store - a public demo; lock_none - an administrator's unlock found nothing locked. A request filex could not read (bad_json, bad_id, bad_body, bad_multipart, bad_path, bad_name, storage_required, unknown_storage, mixed_storages) or a server fault (internal_error, queue_unavailable, spool_unavailable) says so plainly; an app door's limits (too_many_paths, params_too_large, too_large, chunk_too_large, offset); the Default apps rules (rule_*, bad_file_kind, open_or_thumbnail, default_apps_*); an app's thumbnail limits (out_of_range); no_share_viewer - an administrator tried to let an app run on share links, and the app has no viewer that could."
+    },
+    "server.error.public_access_unlinked": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Kiracı yöneticisi bir depoyu ancak depo kiracıya bağlandıktan sonra herkese açık ya da özel yapabilir. Platform işletmecisine başvurun.",
+      "about": "A refusal or a failed job, said to the person who asked: the file manager, the admin panel, the desktop app, the command line and an AI agent all show this sentence as it is (the API answers it in `message` beside a stable code in `error`). One or two sentences: what happened and, where it applies, what to do. The key's last part is the code: read_only - the storage takes no writes; quota_exceeded - the owner's quota is full; name_taken - something already has the name; name_not_allowed - a name no door of filex lets a file be given (empty, holding / or \\ or NUL, . or .. or only dots and spaces); name_too_long - a name longer than the storage holds; snapshot_failed - the version copy of a file a write would replace could not be taken, so the write did not happen; exists_check_failed - the storage could not say whether a name is free, so nothing was created; storage_too_large - a file larger than the storage itself takes (its own limit, not the owner's quota: a smaller file, or another storage); locked - an app holds the file; reserved_name - the name is one filex keeps for itself; not_cancellable / finished - a queued job cannot be stopped / is over; timeout, out_of_memory, crashed, app_removed, action_removed, engine_missing, office_unconfigured - why an app's job failed (the _admin forms are shown to an administrator, who can fix it); not_applicable - an app's action does not fit the files the person selected (its rule names other kinds of file); the e2e request codes (kind_mismatch, not_requestable, path_missing, too_many_pending) - an encryption request that no longer fits the folder. The app doors (an app's action, screen or save): permission_denied, outside_root (a key limited to one folder), app_input_denied, app_folder_denied, app_save_denied, app_no_lookup, action_admin_only - who may not; action_unavailable, action_from_app, app_not_running, app_screen_missing, save_gone - what is not there; app_encrypted_read / app_encrypted_write - an encrypted folder the server has no key to; app_encrypted_file_read / app_encrypted_file_write - a single encrypted file (a .fxe) it has no key to; app_e2e_off, app_e2e_vault, app_e2e_not_encrypted - an app's interface editing a file of an encrypted folder, which the browser decrypts and encrypts again (an administrator turned that off; a vault, whose files an app is handed by the browser from the vault itself and never through these doors; a save that arrived unencrypted); app_save_changed - an app's save over a file that changed since the app opened it; app_save_option - the app asked to save in a way filex does not know (the words beside and copy are an option's own: keep them); app_save_beside_denied, app_save_conflict_denied - a save the office editor writes as a new file beside the document (in another format, or as a conflict copy because the document changed) by a person who may not create files there; app_save_beside_encrypted - the same in an encrypted folder, where a file is saved only in its own format; app_save_beside_bytes - the app named a format and sent something else; app_csv_delimiter, app_csv_encoding, app_csv_bom, app_csv_eol - an app's save of a .csv whose bytes are not what the app said about them (its delimiter, encoding, byte order mark, line ends), so nothing was written; app_csv_unreadable - its bytes are not text filex can read for the file; app_csv_unencodable - the file's encoding cannot hold a character of the save; app_csv_not_text - a spreadsheet package where CSV text belongs; csv_declaration - the app's description of its CSV could not be read; handler_off - an administrator turned the app off for a file type; not_granted - the app was not given a right at install; folder_not_offered, bad_folder - the result's folder; app_kind_unsaved, save_failed - a save; storage_unavailable - a storage that cannot be reached. The app store screen: store_screen_hidden, store_unknown, store_app_unknown; demo_store - a public demo; lock_none - an administrator's unlock found nothing locked. A request filex could not read (bad_json, bad_id, bad_body, bad_multipart, bad_path, bad_name, storage_required, unknown_storage, mixed_storages) or a server fault (internal_error, queue_unavailable, spool_unavailable) says so plainly; an app door's limits (too_many_paths, params_too_large, too_large, chunk_too_large, offset); the Default apps rules (rule_*, bad_file_kind, open_or_thumbnail, default_apps_*); an app's thumbnail limits (out_of_range); no_share_viewer - an administrator tried to let an app run on share links, and the app has no viewer that could."
+    },
     "server.error.queue_unavailable": {
       "in": "server",
       "syntax": "server",
@@ -40378,6 +40810,12 @@
       "in": "server",
       "syntax": "server",
       "tr": "Şablonun örnek verilerle oluşturulması çok uzun sürdü (bir sayfa 250 ms, bir e-posta 1 saniye sürebilir). Çok fazla dönen bir döngü arayın.",
+      "about": "A refusal or a failed job, said to the person who asked: the file manager, the admin panel, the desktop app, the command line and an AI agent all show this sentence as it is (the API answers it in `message` beside a stable code in `error`). One or two sentences: what happened and, where it applies, what to do. The key's last part is the code: read_only - the storage takes no writes; quota_exceeded - the owner's quota is full; name_taken - something already has the name; name_not_allowed - a name no door of filex lets a file be given (empty, holding / or \\ or NUL, . or .. or only dots and spaces); name_too_long - a name longer than the storage holds; snapshot_failed - the version copy of a file a write would replace could not be taken, so the write did not happen; exists_check_failed - the storage could not say whether a name is free, so nothing was created; storage_too_large - a file larger than the storage itself takes (its own limit, not the owner's quota: a smaller file, or another storage); locked - an app holds the file; reserved_name - the name is one filex keeps for itself; not_cancellable / finished - a queued job cannot be stopped / is over; timeout, out_of_memory, crashed, app_removed, action_removed, engine_missing, office_unconfigured - why an app's job failed (the _admin forms are shown to an administrator, who can fix it); not_applicable - an app's action does not fit the files the person selected (its rule names other kinds of file); the e2e request codes (kind_mismatch, not_requestable, path_missing, too_many_pending) - an encryption request that no longer fits the folder. The app doors (an app's action, screen or save): permission_denied, outside_root (a key limited to one folder), app_input_denied, app_folder_denied, app_save_denied, app_no_lookup, action_admin_only - who may not; action_unavailable, action_from_app, app_not_running, app_screen_missing, save_gone - what is not there; app_encrypted_read / app_encrypted_write - an encrypted folder the server has no key to; app_encrypted_file_read / app_encrypted_file_write - a single encrypted file (a .fxe) it has no key to; app_e2e_off, app_e2e_vault, app_e2e_not_encrypted - an app's interface editing a file of an encrypted folder, which the browser decrypts and encrypts again (an administrator turned that off; a vault, whose files an app is handed by the browser from the vault itself and never through these doors; a save that arrived unencrypted); app_save_changed - an app's save over a file that changed since the app opened it; app_save_option - the app asked to save in a way filex does not know (the words beside and copy are an option's own: keep them); app_save_beside_denied, app_save_conflict_denied - a save the office editor writes as a new file beside the document (in another format, or as a conflict copy because the document changed) by a person who may not create files there; app_save_beside_encrypted - the same in an encrypted folder, where a file is saved only in its own format; app_save_beside_bytes - the app named a format and sent something else; app_csv_delimiter, app_csv_encoding, app_csv_bom, app_csv_eol - an app's save of a .csv whose bytes are not what the app said about them (its delimiter, encoding, byte order mark, line ends), so nothing was written; app_csv_unreadable - its bytes are not text filex can read for the file; app_csv_unencodable - the file's encoding cannot hold a character of the save; app_csv_not_text - a spreadsheet package where CSV text belongs; csv_declaration - the app's description of its CSV could not be read; handler_off - an administrator turned the app off for a file type; not_granted - the app was not given a right at install; folder_not_offered, bad_folder - the result's folder; app_kind_unsaved, save_failed - a save; storage_unavailable - a storage that cannot be reached. The app store screen: store_screen_hidden, store_unknown, store_app_unknown; demo_store - a public demo; lock_none - an administrator's unlock found nothing locked. A request filex could not read (bad_json, bad_id, bad_body, bad_multipart, bad_path, bad_name, storage_required, unknown_storage, mixed_storages) or a server fault (internal_error, queue_unavailable, spool_unavailable) says so plainly; an app door's limits (too_many_paths, params_too_large, too_large, chunk_too_large, offset); the Default apps rules (rule_*, bad_file_kind, open_or_thumbnail, default_apps_*); an app's thumbnail limits (out_of_range); no_share_viewer - an administrator tried to let an app run on share links, and the app has no viewer that could."
+    },
+    "server.error.tenant_quota_exceeded": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Kiracınızın depolama kotası dolu.",
       "about": "A refusal or a failed job, said to the person who asked: the file manager, the admin panel, the desktop app, the command line and an AI agent all show this sentence as it is (the API answers it in `message` beside a stable code in `error`). One or two sentences: what happened and, where it applies, what to do. The key's last part is the code: read_only - the storage takes no writes; quota_exceeded - the owner's quota is full; name_taken - something already has the name; name_not_allowed - a name no door of filex lets a file be given (empty, holding / or \\ or NUL, . or .. or only dots and spaces); name_too_long - a name longer than the storage holds; snapshot_failed - the version copy of a file a write would replace could not be taken, so the write did not happen; exists_check_failed - the storage could not say whether a name is free, so nothing was created; storage_too_large - a file larger than the storage itself takes (its own limit, not the owner's quota: a smaller file, or another storage); locked - an app holds the file; reserved_name - the name is one filex keeps for itself; not_cancellable / finished - a queued job cannot be stopped / is over; timeout, out_of_memory, crashed, app_removed, action_removed, engine_missing, office_unconfigured - why an app's job failed (the _admin forms are shown to an administrator, who can fix it); not_applicable - an app's action does not fit the files the person selected (its rule names other kinds of file); the e2e request codes (kind_mismatch, not_requestable, path_missing, too_many_pending) - an encryption request that no longer fits the folder. The app doors (an app's action, screen or save): permission_denied, outside_root (a key limited to one folder), app_input_denied, app_folder_denied, app_save_denied, app_no_lookup, action_admin_only - who may not; action_unavailable, action_from_app, app_not_running, app_screen_missing, save_gone - what is not there; app_encrypted_read / app_encrypted_write - an encrypted folder the server has no key to; app_encrypted_file_read / app_encrypted_file_write - a single encrypted file (a .fxe) it has no key to; app_e2e_off, app_e2e_vault, app_e2e_not_encrypted - an app's interface editing a file of an encrypted folder, which the browser decrypts and encrypts again (an administrator turned that off; a vault, whose files an app is handed by the browser from the vault itself and never through these doors; a save that arrived unencrypted); app_save_changed - an app's save over a file that changed since the app opened it; app_save_option - the app asked to save in a way filex does not know (the words beside and copy are an option's own: keep them); app_save_beside_denied, app_save_conflict_denied - a save the office editor writes as a new file beside the document (in another format, or as a conflict copy because the document changed) by a person who may not create files there; app_save_beside_encrypted - the same in an encrypted folder, where a file is saved only in its own format; app_save_beside_bytes - the app named a format and sent something else; app_csv_delimiter, app_csv_encoding, app_csv_bom, app_csv_eol - an app's save of a .csv whose bytes are not what the app said about them (its delimiter, encoding, byte order mark, line ends), so nothing was written; app_csv_unreadable - its bytes are not text filex can read for the file; app_csv_unencodable - the file's encoding cannot hold a character of the save; app_csv_not_text - a spreadsheet package where CSV text belongs; csv_declaration - the app's description of its CSV could not be read; handler_off - an administrator turned the app off for a file type; not_granted - the app was not given a right at install; folder_not_offered, bad_folder - the result's folder; app_kind_unsaved, save_failed - a save; storage_unavailable - a storage that cannot be reached. The app store screen: store_screen_hidden, store_unknown, store_app_unknown; demo_store - a public demo; lock_none - an administrator's unlock found nothing locked. A request filex could not read (bad_json, bad_id, bad_body, bad_multipart, bad_path, bad_name, storage_required, unknown_storage, mixed_storages) or a server fault (internal_error, queue_unavailable, spool_unavailable) says so plainly; an app door's limits (too_many_paths, params_too_large, too_large, chunk_too_large, offset); the Default apps rules (rule_*, bad_file_kind, open_or_thumbnail, default_apps_*); an app's thumbnail limits (out_of_range); no_share_viewer - an administrator tried to let an app run on share links, and the app has no viewer that could."
     },
     "server.error.timeout": {
@@ -50746,6 +51184,79 @@
         "web/src/views/Storages.vue"
       ]
     },
+    "storages.publicAccess.badge": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Herkese açık",
+      "where": [
+        "web/src/views/StorageEdit.vue",
+        "web/src/views/Storages.vue"
+      ]
+    },
+    "storages.publicAccess.confirmAction": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Herkese aç",
+      "where": [
+        "web/src/components/StoragePublicAccess.vue"
+      ]
+    },
+    "storages.publicAccess.confirmBody": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Burada yalnız herkesin görmesi istenen dosyaları tutun. Depoyu istediğiniz zaman yeniden özel yapabilirsiniz, ama birinin önceden indirdiği dosya onda kalır.",
+      "where": [
+        "web/src/components/StoragePublicAccess.vue"
+      ]
+    },
+    "storages.publicAccess.confirmTitle": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Bu depo herkese açılsın mı?",
+      "where": [
+        "web/src/components/StoragePublicAccess.vue"
+      ]
+    },
+    "storages.publicAccess.hint": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Bir dosyanın adresini bilen herkes, oturum açmadan onu S3 üzerinden okuyabilir. Listeleme, yükleme ve silme onlara kapalı kalır.",
+      "where": [
+        "web/src/components/StoragePublicAccess.vue"
+      ]
+    },
+    "storages.publicAccess.label": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Herkese açık (S3 üzerinden salt okunur)",
+      "where": [
+        "web/src/components/StoragePublicAccess.vue"
+      ]
+    },
+    "storages.publicAccess.locked": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Bu depoyu herkese açık ya da özel yapmayı yalnız platform işletmecisi değiştirebilir.",
+      "where": [
+        "web/src/components/StoragePublicAccess.vue"
+      ]
+    },
+    "storages.publicAccess.warningBody": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Oturum açmış olsun olmasın herkes, bu depodaki tüm dosyaları S3 üzerinden okuyabilir. Bu deponun erişim kuralları (RBAC) okumayı artık korumaz; yükleme, değiştirme ve silme yine izin ister.",
+      "where": [
+        "web/src/components/StoragePublicAccess.vue"
+      ]
+    },
+    "storages.publicAccess.warningTitle": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Bu depodaki tüm dosyalar herkese açık",
+      "where": [
+        "web/src/components/StoragePublicAccess.vue"
+      ]
+    },
     "storages.secretKept": {
       "in": "admin",
       "syntax": "vue-i18n",
@@ -52961,6 +53472,15 @@
       "syntax": "vue-i18n",
       "tr": "Boşsa: https://<adres>/api/auth/oidc/callback.",
       "where": [
+        "web/src/views/TenantEdit.vue"
+      ]
+    },
+    "tenants.fields.quota": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Kiracı depolama kotası",
+      "where": [
+        "web/src/components/QuotaWidget.vue",
         "web/src/views/TenantEdit.vue"
       ]
     },
