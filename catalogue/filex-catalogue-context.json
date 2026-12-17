@@ -1,5 +1,5 @@
 {
-  "filex": "0.70.0",
+  "filex": "0.70.1",
   "about": "Every key filex has - the interface and the text the server writes. `in`: explorer (plain {name} placeholders, @ | literal) · admin (vue-i18n: write {'@'} for @) · both (no @, | or {'…'} at all) · server (emails, public pages, notifications: {name} only, and exactly the placeholders of the English). `plural`: the key takes plural forms - explorer/server: extra keys <key>_zero|_one|_two|_few|_many for the categories your language has (the plain key is `other`); admin: `|`-separated forms, one per category, in CLDR order. `plural_categories`: which categories a language has. `tr`: the Turkish reference. docs: https://docs.filex.sh/PLUGIN-KIT#writing-a-language-pack",
   "plural_categories": {
     "ar": [
@@ -51197,6 +51197,38 @@
       "tr": "Sıra kaydedildi",
       "where": [
         "web/src/views/Storages.vue"
+      ]
+    },
+    "storages.publicAccess.activeContent": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Sayfalarını ve betiklerini S3 adresinde çalıştır",
+      "where": [
+        "web/src/components/StoragePublicAccess.vue"
+      ]
+    },
+    "storages.publicAccess.activeContentHint": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Bu depodaki HTML, JavaScript ve SCORM dersleri ayrılmış S3 adresinde (FILEX_S3_DOMAIN) açılınca çalışır; böylece başka bir site onları gömebilir. filex'in kendi adresinde (/s3) etkisiz belge olarak kalırlar. Varsayılan olarak kapalıdır.",
+      "where": [
+        "web/src/components/StoragePublicAccess.vue"
+      ]
+    },
+    "storages.publicAccess.activeContentLocked": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Bu deponun sayfalarının S3 adresinde çalışmasına yalnız platform işletmecisi izin verebilir.",
+      "where": [
+        "web/src/components/StoragePublicAccess.vue"
+      ]
+    },
+    "storages.publicAccess.activeContentRisk": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Bu depoya yükleme yapabilen herkes S3 adresinde çalışan sayfalar yayımlar. Bu adres filex ile aynı sitedeyse (files.example.com'un yanında s3.example.com gibi), böyle bir sayfa filex'e giden çerezler yazabilir ve filex'in çerezlerini taşıyan aynı-site istekleri gönderebilir. S3 ağ geçidine kendine ait bir alan adı verin ve onu filex'in güvenilen kaynaklarına asla eklemeyin.",
+      "where": [
+        "web/src/components/StoragePublicAccess.vue"
       ]
     },
     "storages.publicAccess.badge": {
