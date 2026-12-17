@@ -1,5 +1,5 @@
 {
-  "filex": "0.69.0",
+  "filex": "0.70.0",
   "about": "Every key filex has - the interface and the text the server writes. `in`: explorer (plain {name} placeholders, @ | literal) · admin (vue-i18n: write {'@'} for @) · both (no @, | or {'…'} at all) · server (emails, public pages, notifications: {name} only, and exactly the placeholders of the English). `plural`: the key takes plural forms - explorer/server: extra keys <key>_zero|_one|_two|_few|_many for the categories your language has (the plain key is `other`); admin: `|`-separated forms, one per category, in CLDR order. `plural_categories`: which categories a language has. `tr`: the Turkish reference. docs: https://docs.filex.sh/PLUGIN-KIT#writing-a-language-pack",
   "plural_categories": {
     "ar": [
@@ -14160,6 +14160,15 @@
       "in": "explorer",
       "syntax": "plain",
       "tr": "Paylaş"
+    },
+    "ctx.share_link": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Bağlantıyla paylaş…",
+      "where": [
+        "packages/core/src/FileExplorer.vue",
+        "packages/core/src/modals/PreviewModal.vue"
+      ]
     },
     "ctx.show_hidden": {
       "in": "explorer",
@@ -37565,6 +37574,12 @@
       "tr": "küçük resim çizerken dışarıya dosya gönderdi",
       "about": "Audit log: what was done to the thing, a short lower-case past participle or noun phrase (deleted, password reset), used as {verb} in server.audit.phrase (“User: deleted”)."
     },
+    "server.audit.verb.token_revoked_self": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "uygulama anahtarı çıkışta uygulamanın kendisince iptal edildi",
+      "about": "Audit log: what was done to the thing, a short lower-case past participle or noun phrase (deleted, password reset), used as {verb} in server.audit.phrase (“User: deleted”)."
+    },
     "server.audit.verb.trust": {
       "in": "server",
       "syntax": "server",
@@ -56277,6 +56292,14 @@
       "in": "explorer",
       "syntax": "plain",
       "tr": "“{name}” yüklenemedi",
+      "where": [
+        "packages/core/src/FileExplorer.vue"
+      ]
+    },
+    "upload.no_folder": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Yüklemek için bir klasör açın.",
       "where": [
         "packages/core/src/FileExplorer.vue"
       ]
