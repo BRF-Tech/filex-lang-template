@@ -1,5 +1,5 @@
 {
-  "filex": "0.71.0",
+  "filex": "0.72.0",
   "about": "Every key filex has - the interface and the text the server writes. `in`: explorer (plain {name} placeholders, @ | literal) · admin (vue-i18n: write {'@'} for @) · both (no @, | or {'…'} at all) · server (emails, public pages, notifications: {name} only, and exactly the placeholders of the English). `plural`: the key takes plural forms - explorer/server: extra keys <key>_zero|_one|_two|_few|_many for the categories your language has (the plain key is `other`); admin: `|`-separated forms, one per category, in CLDR order. `plural_categories`: which categories a language has. `tr`: the Turkish reference. docs: https://docs.filex.sh/PLUGIN-KIT#writing-a-language-pack",
   "plural_categories": {
     "ar": [
@@ -1335,6 +1335,11 @@
       "in": "admin",
       "syntax": "vue-i18n",
       "tr": "ONLYOFFICE, draw.io, belge sunucusu, editörler"
+    },
+    "adminSearch.alias.fileActivity": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "dosya günlüğü, dosya denetimi, indirmeler, yüklemeler, dosyayı kim değiştirdi, erişim günlüğü, CSV"
     },
     "adminSearch.alias.files": {
       "in": "admin",
@@ -8065,7 +8070,8 @@
       "syntax": "vue-i18n",
       "tr": "Ham kayıt",
       "where": [
-        "web/src/views/Audit.vue"
+        "web/src/views/Audit.vue",
+        "web/src/views/FileActivity.vue"
       ]
     },
     "audit.subtitle": {
@@ -10519,7 +10525,8 @@
       "tr": "Detay",
       "where": [
         "web/src/views/Audit.vue",
-        "web/src/views/Dashboard.vue"
+        "web/src/views/Dashboard.vue",
+        "web/src/views/FileActivity.vue"
       ]
     },
     "common.disabled": {
@@ -10786,6 +10793,7 @@
         "web/src/views/Audit.vue",
         "web/src/views/Dashboard.vue",
         "web/src/views/Duplicates.vue",
+        "web/src/views/FileActivity.vue",
         "web/src/views/FileVersions.vue",
         "web/src/views/LoginSecurity.vue",
         "web/src/views/MyShares.vue",
@@ -14919,6 +14927,7 @@
         "web/src/components/loginSecurity/UntrustedForwarders.vue",
         "web/src/lib/format.ts",
         "web/src/views/Audit.vue",
+        "web/src/views/FileActivity.vue",
         "web/src/views/LoginSecurity.vue"
       ]
     },
@@ -19862,6 +19871,7 @@
         "web/src/stores/users.ts",
         "web/src/views/AppStoreScreen.vue",
         "web/src/views/Encryption.vue",
+        "web/src/views/FileActivity.vue",
         "web/src/views/LoginSecurity.vue",
         "web/src/views/Webhooks.vue"
       ]
@@ -20540,6 +20550,159 @@
       "tr": "Dış servisler",
       "where": [
         "web/src/views/External.vue"
+      ]
+    },
+    "fileActivity.any": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "{field}: tümü",
+      "where": [
+        "web/src/views/FileActivity.vue"
+      ]
+    },
+    "fileActivity.dropped": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Sunucu başladığından beri {count} satır kaydedilemedi: günlük dosya işlemlerinin gerisinde kaldı.",
+      "where": [
+        "web/src/views/FileActivity.vue"
+      ],
+      "plural": true
+    },
+    "fileActivity.exportCsv": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "CSV olarak dışa aktar",
+      "where": [
+        "web/src/views/FileActivity.vue"
+      ]
+    },
+    "fileActivity.fields.action": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "İşlem",
+      "where": [
+        "web/src/views/FileActivity.vue"
+      ]
+    },
+    "fileActivity.fields.from": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Başlangıç",
+      "where": [
+        "web/src/views/FileActivity.vue"
+      ]
+    },
+    "fileActivity.fields.ip": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "IP",
+      "where": [
+        "web/src/views/FileActivity.vue"
+      ]
+    },
+    "fileActivity.fields.path": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Yol",
+      "where": [
+        "web/src/views/FileActivity.vue"
+      ]
+    },
+    "fileActivity.fields.protocol": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Protokol",
+      "where": [
+        "web/src/views/FileActivity.vue"
+      ]
+    },
+    "fileActivity.fields.result": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Sonuç",
+      "where": [
+        "web/src/views/FileActivity.vue"
+      ]
+    },
+    "fileActivity.fields.size": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Boyut",
+      "where": [
+        "web/src/views/FileActivity.vue"
+      ]
+    },
+    "fileActivity.fields.storage": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Depo",
+      "where": [
+        "web/src/views/FileActivity.vue"
+      ]
+    },
+    "fileActivity.fields.tenant": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Kiracı",
+      "where": [
+        "web/src/views/FileActivity.vue"
+      ]
+    },
+    "fileActivity.fields.time": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Zaman",
+      "where": [
+        "web/src/views/FileActivity.vue"
+      ]
+    },
+    "fileActivity.fields.to": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Bitiş",
+      "where": [
+        "web/src/views/FileActivity.vue"
+      ]
+    },
+    "fileActivity.fields.user": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Kullanıcı",
+      "where": [
+        "web/src/views/FileActivity.vue"
+      ]
+    },
+    "fileActivity.fields.version": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Sürüm",
+      "where": [
+        "web/src/views/FileActivity.vue"
+      ]
+    },
+    "fileActivity.noResults": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Eşleşen dosya etkinliği yok",
+      "where": [
+        "web/src/views/FileActivity.vue"
+      ]
+    },
+    "fileActivity.subtitle": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Her protokolden oluşturulan, değiştirilen, silinen, taşınan, indirilen ya da paylaşılan her dosya",
+      "where": [
+        "web/src/views/FileActivity.vue"
+      ]
+    },
+    "fileActivity.title": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Dosya etkinliği",
+      "where": [
+        "web/src/views/FileActivity.vue"
       ]
     },
     "filter.actions": {
@@ -25729,6 +25892,15 @@
         "web/src/router/index.ts"
       ]
     },
+    "nav.fileActivity": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Dosya etkinliği",
+      "where": [
+        "web/src/lib/adminNav.ts",
+        "web/src/router/index.ts"
+      ]
+    },
     "nav.files": {
       "in": "admin",
       "syntax": "vue-i18n",
@@ -25888,6 +26060,14 @@
       "in": "admin",
       "syntax": "vue-i18n",
       "tr": "filex'in bağlandığı editörler ve önizleme servisleri",
+      "where": [
+        "web/src/lib/adminNav.ts"
+      ]
+    },
+    "nav.hint.fileActivity": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Dosyalara her protokolden ne yapıldığı",
       "where": [
         "web/src/lib/adminNav.ts"
       ]
@@ -30006,7 +30186,7 @@
     "permissions.items.admin.audit.hint": {
       "in": "admin",
       "syntax": "vue-i18n",
-      "tr": "Denetim kaydını görme."
+      "tr": "Denetim kaydını ve dosya etkinliği günlüğünü görme."
     },
     "permissions.items.admin.audit.label": {
       "in": "admin",
@@ -35610,6 +35790,162 @@
       "syntax": "server",
       "tr": "Kullanıcı adı küçük harfle yazılır.",
       "about": "Admin panel (Users → Add / Edit) and the profile form: why an email address or a username was refused. Shown under the field it is about, in the reader's language. One sentence with a final full stop."
+    },
+    "server.activity.action.copy": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "kopyalandı",
+      "about": "File activity page (admin panel): what was done to a file or folder, a short lower-case past participle (created, moved to trash, downloaded), shown in the Action column and its filter."
+    },
+    "server.activity.action.create": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "oluşturuldu",
+      "about": "File activity page (admin panel): what was done to a file or folder, a short lower-case past participle (created, moved to trash, downloaded), shown in the Action column and its filter."
+    },
+    "server.activity.action.delete": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "silindi",
+      "about": "File activity page (admin panel): what was done to a file or folder, a short lower-case past participle (created, moved to trash, downloaded), shown in the Action column and its filter."
+    },
+    "server.activity.action.download": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "indirildi",
+      "about": "File activity page (admin panel): what was done to a file or folder, a short lower-case past participle (created, moved to trash, downloaded), shown in the Action column and its filter."
+    },
+    "server.activity.action.mkdir": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "klasör oluşturuldu",
+      "about": "File activity page (admin panel): what was done to a file or folder, a short lower-case past participle (created, moved to trash, downloaded), shown in the Action column and its filter."
+    },
+    "server.activity.action.modify": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "değiştirildi",
+      "about": "File activity page (admin panel): what was done to a file or folder, a short lower-case past participle (created, moved to trash, downloaded), shown in the Action column and its filter."
+    },
+    "server.activity.action.move": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "taşındı",
+      "about": "File activity page (admin panel): what was done to a file or folder, a short lower-case past participle (created, moved to trash, downloaded), shown in the Action column and its filter."
+    },
+    "server.activity.action.permission_revoke": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "erişim kaldırıldı",
+      "about": "File activity page (admin panel): what was done to a file or folder, a short lower-case past participle (created, moved to trash, downloaded), shown in the Action column and its filter."
+    },
+    "server.activity.action.permission_set": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "erişim verildi",
+      "about": "File activity page (admin panel): what was done to a file or folder, a short lower-case past participle (created, moved to trash, downloaded), shown in the Action column and its filter."
+    },
+    "server.activity.action.rename": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "yeniden adlandırıldı",
+      "about": "File activity page (admin panel): what was done to a file or folder, a short lower-case past participle (created, moved to trash, downloaded), shown in the Action column and its filter."
+    },
+    "server.activity.action.trash": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "çöp kutusuna taşındı",
+      "about": "File activity page (admin panel): what was done to a file or folder, a short lower-case past participle (created, moved to trash, downloaded), shown in the Action column and its filter."
+    },
+    "server.activity.action.version_restore": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "sürüm geri yüklendi",
+      "about": "File activity page (admin panel): what was done to a file or folder, a short lower-case past participle (created, moved to trash, downloaded), shown in the Action column and its filter."
+    },
+    "server.activity.protocol.api": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "API anahtarı",
+      "about": "File activity page (admin panel): the way the operation reached the server, shown in the Protocol column and its filter. Protocol names (WebDAV, S3, SFTP, FTPS, NFS, MCP) stay as they are; the others are short nouns (API key, Share link, App, System)."
+    },
+    "server.activity.protocol.ftps": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "FTPS",
+      "about": "File activity page (admin panel): the way the operation reached the server, shown in the Protocol column and its filter. Protocol names (WebDAV, S3, SFTP, FTPS, NFS, MCP) stay as they are; the others are short nouns (API key, Share link, App, System)."
+    },
+    "server.activity.protocol.mcp": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "MCP",
+      "about": "File activity page (admin panel): the way the operation reached the server, shown in the Protocol column and its filter. Protocol names (WebDAV, S3, SFTP, FTPS, NFS, MCP) stay as they are; the others are short nouns (API key, Share link, App, System)."
+    },
+    "server.activity.protocol.nfs": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "NFS",
+      "about": "File activity page (admin panel): the way the operation reached the server, shown in the Protocol column and its filter. Protocol names (WebDAV, S3, SFTP, FTPS, NFS, MCP) stay as they are; the others are short nouns (API key, Share link, App, System)."
+    },
+    "server.activity.protocol.office": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Ofis düzenleyicisi",
+      "about": "File activity page (admin panel): the way the operation reached the server, shown in the Protocol column and its filter. Protocol names (WebDAV, S3, SFTP, FTPS, NFS, MCP) stay as they are; the others are short nouns (API key, Share link, App, System)."
+    },
+    "server.activity.protocol.plugin": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Uygulama",
+      "about": "File activity page (admin panel): the way the operation reached the server, shown in the Protocol column and its filter. Protocol names (WebDAV, S3, SFTP, FTPS, NFS, MCP) stay as they are; the others are short nouns (API key, Share link, App, System)."
+    },
+    "server.activity.protocol.s3": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "S3",
+      "about": "File activity page (admin panel): the way the operation reached the server, shown in the Protocol column and its filter. Protocol names (WebDAV, S3, SFTP, FTPS, NFS, MCP) stay as they are; the others are short nouns (API key, Share link, App, System)."
+    },
+    "server.activity.protocol.sftp": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "SFTP",
+      "about": "File activity page (admin panel): the way the operation reached the server, shown in the Protocol column and its filter. Protocol names (WebDAV, S3, SFTP, FTPS, NFS, MCP) stay as they are; the others are short nouns (API key, Share link, App, System)."
+    },
+    "server.activity.protocol.share": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Paylaşım bağlantısı",
+      "about": "File activity page (admin panel): the way the operation reached the server, shown in the Protocol column and its filter. Protocol names (WebDAV, S3, SFTP, FTPS, NFS, MCP) stay as they are; the others are short nouns (API key, Share link, App, System)."
+    },
+    "server.activity.protocol.system": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Sistem",
+      "about": "File activity page (admin panel): the way the operation reached the server, shown in the Protocol column and its filter. Protocol names (WebDAV, S3, SFTP, FTPS, NFS, MCP) stay as they are; the others are short nouns (API key, Share link, App, System)."
+    },
+    "server.activity.protocol.web": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Web",
+      "about": "File activity page (admin panel): the way the operation reached the server, shown in the Protocol column and its filter. Protocol names (WebDAV, S3, SFTP, FTPS, NFS, MCP) stay as they are; the others are short nouns (API key, Share link, App, System)."
+    },
+    "server.activity.protocol.webdav": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "WebDAV",
+      "about": "File activity page (admin panel): the way the operation reached the server, shown in the Protocol column and its filter. Protocol names (WebDAV, S3, SFTP, FTPS, NFS, MCP) stay as they are; the others are short nouns (API key, Share link, App, System)."
+    },
+    "server.activity.result.error": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Başarısız",
+      "about": "File activity page (admin panel): whether the operation succeeded, one word in the Result column and its filter."
+    },
+    "server.activity.result.ok": {
+      "in": "server",
+      "syntax": "server",
+      "tr": "Başarılı",
+      "about": "File activity page (admin panel): whether the operation succeeded, one word in the Result column and its filter."
     },
     "server.app.wake.beyond": {
       "in": "server",
@@ -59836,10 +60172,26 @@
         "packages/core/src/viewers/PdfViewer.vue"
       ]
     },
+    "viewer.save_conflict": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Siz açtıktan sonra başka yerde değişti. Kendi metninizle değiştirmek için yeniden kaydedin.",
+      "where": [
+        "packages/core/src/modals/PreviewModal.vue"
+      ]
+    },
     "viewer.save_error": {
       "in": "explorer",
       "syntax": "plain",
       "tr": "Hata",
+      "where": [
+        "packages/core/src/modals/PreviewModal.vue"
+      ]
+    },
+    "viewer.save_lost": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "{name} dosyasındaki son değişiklikleriniz kaydedilemedi.",
       "where": [
         "packages/core/src/modals/PreviewModal.vue"
       ]
