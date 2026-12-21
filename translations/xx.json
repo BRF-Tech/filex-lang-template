@@ -7354,6 +7354,7 @@
   "tools.thumbs.reason.failed": "",
   "tools.thumbs.reason.fell_back": "",
   "tools.thumbs.reason.no_engine": "",
+  "tools.thumbs.reason.no_glyphs": "",
   "tools.thumbs.reason.no_handler": "",
   "tools.thumbs.reason.no_tool.audio": "",
   "tools.thumbs.reason.no_tool.heic_codec": "",

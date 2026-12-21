@@ -7354,6 +7354,7 @@
   "tools.thumbs.reason.failed": "Could not be drawn",
   "tools.thumbs.reason.fell_back": "Drawn by {generator} after {first} could not",
   "tools.thumbs.reason.no_engine": "No engine can draw this kind of file",
+  "tools.thumbs.reason.no_glyphs": "Text in a script the thumbnail font cannot draw (Chinese, Japanese, Korean, Arabic, …)",
   "tools.thumbs.reason.no_handler": "Every handler of this kind is switched off (Default apps)",
   "tools.thumbs.reason.no_tool.audio": "FFmpeg is not installed",
   "tools.thumbs.reason.no_tool.heic_codec": "libheif's HEVC decoder is not installed (libheif-plugin-libde265)",
