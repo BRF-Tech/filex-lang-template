@@ -1,5 +1,5 @@
 {
-  "filex": "0.74.0",
+  "filex": "0.74.1",
   "about": "Every key filex has - the interface and the text the server writes. `in`: explorer (plain {name} placeholders, @ | literal) · admin (vue-i18n: write {'@'} for @) · both (no @, | or {'…'} at all) · server (emails, public pages, notifications: {name} only, and exactly the placeholders of the English). `plural`: the key takes plural forms - explorer/server: extra keys <key>_zero|_one|_two|_few|_many for the categories your language has (the plain key is `other`); admin: `|`-separated forms, one per category, in CLDR order. `plural_categories`: which categories a language has. `tr`: the Turkish reference. docs: https://docs.filex.sh/PLUGIN-KIT#writing-a-language-pack",
   "plural_categories": {
     "ar": [
@@ -22837,6 +22837,14 @@
       "in": "explorer",
       "syntax": "plain",
       "tr": "Onayla",
+      "where": [
+        "packages/core/src/components/InspectorPanel.vue"
+      ]
+    },
+    "inspector.versions.current_saved": {
+      "in": "explorer",
+      "syntax": "plain",
+      "tr": "Şimdiki sürüm, geri yüklemeden önce kendiliğinden saklanır.",
       "where": [
         "packages/core/src/components/InspectorPanel.vue"
       ]
@@ -59871,6 +59879,14 @@
         "web/src/views/Updates.vue"
       ]
     },
+    "versions.currentSaved": {
+      "in": "admin",
+      "syntax": "vue-i18n",
+      "tr": "Şimdiki sürüm, geri yüklemeden önce kendiliğinden saklanır.",
+      "where": [
+        "web/src/views/FileVersions.vue"
+      ]
+    },
     "versions.download": {
       "in": "admin",
       "syntax": "vue-i18n",
@@ -60378,7 +60394,10 @@
     "viewer.next_page": {
       "in": "explorer",
       "syntax": "plain",
-      "tr": "Sonraki sayfa"
+      "tr": "Sonraki sayfa",
+      "where": [
+        "packages/core/src/viewers/PdfViewer.vue"
+      ]
     },
     "viewer.no_preview": {
       "in": "explorer",
@@ -60582,7 +60601,10 @@
     "viewer.prev_page": {
       "in": "explorer",
       "syntax": "plain",
-      "tr": "Önceki sayfa"
+      "tr": "Önceki sayfa",
+      "where": [
+        "packages/core/src/viewers/PdfViewer.vue"
+      ]
     },
     "viewer.read_only": {
       "in": "explorer",
